@@ -5,7 +5,7 @@
 // Full-viewport dark section with:
 //   1. Cursor-following spotlight (mouse glow effect)
 //   2. Word-by-word headline reveal on load
-//   3. Pin + scrub on scroll — SYNCED DUAL ANIMATION:
+//   3. Pin + scrub on scroll - SYNCED DUAL ANIMATION:
 //        → Headline scales DOWN + moves UP to top-left
 //        → Mascot scales UP + slides in from right to left
 //
@@ -23,10 +23,11 @@ import { useEffect, useRef } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import GradientWaves from '@/components/ui/GradientWaves'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// ─── CONTENT — edit your copy here ──────────────────────────
+// ─── CONTENT - edit your copy here ──────────────────────────
 
 const HEADLINE_LINES = [
   ['The', { word: 'transformation', altFont: true }],
@@ -35,9 +36,8 @@ const HEADLINE_LINES = [
 ]
 
 const SUBHEADLINE_LEAD = `You didn't build a business to babysit it.`
-const SUBHEADLINE_TAIL = `A successful owner works ON the business, not IN it. That takes proper research, analysis, strategy, and the tech systems to make it possible.`
+const SUBHEADLINE_TAIL = `Work ON it, not IN it. Systems make that possible.`
 
-const SUBLINE  = `[ not an agency. an engineer who gives a damn. ]`
 const CTA_TEXT = `→ let's diagnose your business`
 
 // Cheeky label above the mascot
@@ -50,7 +50,6 @@ const HeroSection = () => {
   const spotlightRef = useRef(null)
   const headlineRef    = useRef(null)
   const subheadlineRef = useRef(null)
-  const sublineRef     = useRef(null)
   const ctaRef       = useRef(null)
   const mascotRef    = useRef(null)
   const wordRefs     = useRef([])
@@ -102,11 +101,6 @@ const HeroSection = () => {
       { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', stagger: 0.025 },
       '-=0.4'
     )
-    .fromTo(sublineRef.current,
-      { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
-      '-=0.3'
-    )
     .fromTo(ctaRef.current,
       { opacity: 0, y: 20 },
       { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
@@ -157,7 +151,7 @@ const HeroSection = () => {
 
       // Headline shrinks + drifts up-left, sub-elements fade out.
       // Every property uses explicit fromTo values so the scrub
-      // reverses cleanly when the user scrolls back — no stuck
+      // reverses cleanly when the user scrolls back - no stuck
       // invisible elements this time.
       tl.fromTo(headline,
         { scale: 1,    opacity: 1   },
@@ -167,11 +161,6 @@ const HeroSection = () => {
       .fromTo(subheadlineRef.current,
         { y: 0,  opacity: 1 },
         { y: -40, opacity: 0 },
-        0
-      )
-      .fromTo(sublineRef.current,
-        { y: 0,  opacity: 1 },
-        { y: -50, opacity: 0 },
         0
       )
       .fromTo(ctaRef.current,
@@ -202,9 +191,49 @@ const HeroSection = () => {
         justifyContent: 'center',
         padding:        'var(--space-32) var(--space-8)',
         overflow:       'hidden',
-        background:     'linear-gradient(165deg, #0D1117 0%, #0A0A0A 40%, #111118 100%)',
+        background:     '#050510',
       }}
     >
+      {/* ── Animated WebGL wave background ───────────────────── */}
+      <div aria-hidden="true" style={{
+        position:      'absolute',
+        inset:         0,
+        zIndex:        0,
+        pointerEvents: 'none',
+      }}>
+        <GradientWaves
+          horizonColor="#5227FF"
+          waveColor="#FF9FFC"
+          crestColor="#FFFFFF"
+          speed={0.4}
+          amplitude={2.5}
+          waveScale={0.6}
+          waveRatio={0.9}
+          swell={35}
+          turbulence={20}
+          tilt={1.11}
+          zoom={1.0}
+          height={5.5}
+          fogDepth={15}
+          detail="medium"
+          brightness={1.0}
+          opacity={1.0}
+          mouseInteraction={true}
+          parallaxStrength={0.5}
+          grain={true}
+          grainIntensity={0.05}
+        />
+      </div>
+
+      {/* ── Dark vignette so hero copy stays readable ────────── */}
+      <div aria-hidden="true" style={{
+        position:      'absolute',
+        inset:         0,
+        zIndex:        1,
+        background:    'radial-gradient(ellipse at center, rgba(5,5,16,0.35) 0%, rgba(5,5,16,0.75) 100%)',
+        pointerEvents: 'none',
+      }} />
+
       {/* ── Spotlight glow follows cursor ────────────────────── */}
       <div
         ref={spotlightRef}
@@ -240,7 +269,7 @@ const HeroSection = () => {
             2. Copy it into your /public folder
             3. Rename it to mascot.png  (or change src below)
 
-          The image has a black background — we use mixBlendMode: 'screen'
+          The image has a black background - we use mixBlendMode: 'screen'
           which makes pure black pixels invisible on a dark background.
           Result: only the drawn character shows, background disappears.
 
@@ -298,7 +327,7 @@ const HeroSection = () => {
 
         {/* ── Mascot image ──────────────────────────────────────
             mixBlendMode 'screen' = black bg disappears on dark surfaces
-            This is the key trick — no need to manually remove background */}
+            This is the key trick - no need to manually remove background */}
         <Image
           src="/smile.webp"
           alt="mascot"
@@ -382,7 +411,7 @@ const HeroSection = () => {
           ))}
         </h1>
 
-        {/* ── Subheadline — the emotional pairing to the headline ── */}
+        {/* ── Subheadline - the emotional pairing to the headline ── */}
         <div
           ref={subheadlineRef}
           className="hero-sub"
@@ -391,7 +420,7 @@ const HeroSection = () => {
             maxWidth:   '52ch',
           }}
         >
-          {/* Lead — small, mono, uppercase, accent-tinted. Word-split reveal. */}
+          {/* Lead - small, mono, uppercase, accent-tinted. Word-split reveal. */}
           <p style={{
             fontFamily:    'var(--font-mono)',
             fontSize:      'clamp(0.72rem, 0.95vw, 0.85rem)',
@@ -411,7 +440,7 @@ const HeroSection = () => {
               </span>
             ))}
           </p>
-          {/* Tail — quiet DM Sans body copy. Word-split reveal continues. */}
+          {/* Tail - quiet DM Sans body copy. Word-split reveal continues. */}
           <p style={{
             fontFamily:    'var(--font-body)',
             fontSize:      'clamp(0.92rem, 1.15vw, 1.05rem)',
@@ -435,21 +464,8 @@ const HeroSection = () => {
           </p>
         </div>
 
-        {/* ── Subline ────────────────────────────────────────── */}
-        <p
-          ref={sublineRef}
-          className="text-mono"
-          style={{
-            fontSize:  'var(--text-base)',
-            color:     'var(--color-text-dim)',
-            marginTop: 'var(--space-6)',
-            opacity:   0,
-          }}
-        >
-          {SUBLINE}
-        </p>
 
-        {/* ── CTA button — in flow, below hero text ───────────── */}
+        {/* ── CTA button - in flow, below hero text ───────────── */}
         <div
           ref={ctaRef}
           style={{

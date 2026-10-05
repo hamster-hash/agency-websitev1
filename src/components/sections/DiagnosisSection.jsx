@@ -1,7 +1,7 @@
 'use client'
 // components/sections/DiagnosisSection.jsx
 // ============================================================
-// DIAGNOSIS SECTION — "What's Actually Wrong"
+// DIAGNOSIS SECTION - "What's Actually Wrong"
 // Horizontal scroll section pinned with GSAP ScrollTrigger.
 // Shows 4 pain-point cards that slide in as user scrolls right.
 // Ends with a closing statement before unpinning.
@@ -16,11 +16,10 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import CursorGradient from '@/components/ui/CursorGradient'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// ─── CONTENT — edit your pain points here ───────────────────
+// ─── CONTENT - edit your pain points here ───────────────────
 
 const DIAGNOSIS_CARDS = [
   {
@@ -65,10 +64,10 @@ const DiagnosisSection = () => {
     const track   = trackRef.current
     if (!wrapper || !track) return
 
-    // Mobile: skip the horizontal pin entirely — CSS lays the cards
+    // Mobile: skip the horizontal pin entirely - CSS lays the cards
     // out as a vertical stack instead. The pin-scroll feels broken
     // on touch devices because it hijacks vertical scroll into
-    // horizontal motion. BUT — we still give the mobile user the
+    // horizontal motion. BUT - we still give the mobile user the
     // reveal energy: each card fades + slides up as it enters the
     // viewport, so it never feels like a dead vertical list.
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
@@ -131,7 +130,7 @@ const DiagnosisSection = () => {
   }, [])
 
   return (
-    /* ── Outer wrapper — this gets PINNED by ScrollTrigger ───── */
+    /* ── Outer wrapper - this gets PINNED by ScrollTrigger ───── */
     <section
       id="diagnosis"
       ref={wrapperRef}
@@ -141,8 +140,6 @@ const DiagnosisSection = () => {
         background: 'linear-gradient(180deg, #110A0A 0%, #1A1012 50%, #110A0B 100%)',
       }}
     >
-      <CursorGradient color="#FF5544" opacity={0.30} />
-
       {/* ── Section label ─────────────────────────────────────── */}
       <div style={{
         padding:    'var(--space-12) var(--space-8) var(--space-8)',

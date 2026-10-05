@@ -28,7 +28,10 @@ const SUBTEXT         = 'Free 30-minute diagnostic call. No pitch. Just clarity.
 const CTA_TEXT        = '→ Book your free call'
 const CTA_HREF        = 'https://calendly.com/reachbyraff'
 
-const CONTACT_EMAIL   = 'raff@reachbyraff.com'
+const CONTACT_EMAIL         = 'raff@reachbyraff.com'
+const CONTACT_PHONE_DISPLAY = '+1 (415) 813-6447'
+const CONTACT_PHONE_TEL     = '+14158136447'
+const CONTACT_CITY          = 'San Francisco, CA'
 
 const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/reach_byraff/' },
@@ -152,7 +155,7 @@ const CTASection = () => {
             {CTA_TEXT}
           </a>
 
-          {/* ── Trust strip — one client per city, no cold calls ── */}
+          {/* ── Trust strip - one client per city, no cold calls ── */}
           <p className="text-mono" style={{
             marginTop: 'var(--space-8)',
             fontSize:  'var(--text-xs)',
@@ -168,12 +171,13 @@ const CTASection = () => {
             we never cold call. we do our homework first.
           </p>
 
-          {/* ── Or email ────────────────────────────────────────── */}
+          {/* ── Or email / call ─────────────────────────────────── */}
           <p style={{
             marginTop:  'var(--space-8)',
             fontFamily: 'var(--font-mono)',
             fontSize:   'var(--text-sm)',
             color:      'var(--color-text-dim)',
+            lineHeight: 1.9,
           }}>
             or email{' '}
             <a
@@ -187,6 +191,20 @@ const CTASection = () => {
             >
               {CONTACT_EMAIL}
             </a>
+            <br />
+            or call{' '}
+            <a
+              href={`tel:${CONTACT_PHONE_TEL}`}
+              style={{
+                color:             'var(--color-text-primary)',
+                textDecoration:    'underline',
+                textUnderlineOffset: '4px',
+                textDecorationColor: 'var(--color-border)',
+              }}
+            >
+              {CONTACT_PHONE_DISPLAY}
+            </a>
+            {' '}· {CONTACT_CITY}
           </p>
 
           {/* ── Divider ─────────────────────────────────────────── */}

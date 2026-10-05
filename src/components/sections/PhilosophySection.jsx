@@ -1,7 +1,7 @@
 'use client'
 // components/sections/PhilosophySection.jsx
 // ============================================================
-// PHILOSOPHY SECTION — "Why I'm Different"
+// PHILOSOPHY SECTION - "Why I'm Different"
 // Two parts:
 //   1. Large editorial quote with GSAP word-split reveal
 //   2. Horizontal marquee ticker strip in accent color
@@ -16,7 +16,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import CursorGradient from '@/components/ui/CursorGradient'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -32,7 +31,7 @@ const QUOTE_PARTS = [
   { text: 'has been quietly begging for.', accent: true  },
 ]
 
-// Ticker items — will repeat to fill the screen
+// Ticker items - will repeat to fill the screen
 const TICKER_ITEMS = [
   'TRANSFORMATION FIRST',
   'NOT A WEBSITE SHOP',
@@ -87,8 +86,6 @@ const PhilosophySection = () => {
       overflow:       'hidden',
       position:       'relative',
     }}>
-      <CursorGradient color="#A78BFA" opacity={0.30} size={850} />
-
       {/* ── Large Background Text (decorative) ───────────────── */}
       <div aria-hidden="true" style={{
         position:   'absolute',
@@ -214,7 +211,7 @@ const PhilosophySection = () => {
           background: 'rgba(200,244,0,0.03)',
         }}>
           <p className="section-label" style={{ marginBottom: 'var(--space-6)' }}>
-            {'// the 3 pillars — TLT'}
+            {'// the 3 pillars - TLT'}
           </p>
           <div className="tlt-grid" style={{
             display: 'grid',

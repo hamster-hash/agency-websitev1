@@ -10,9 +10,12 @@ const CustomCursor = () => {
   const ringRef = useRef(null)
   const [hasHover, setHasHover] = useState(false)
 
-  // Skip on touch devices — no cursor to follow
+  // Skip on touch devices - no cursor to follow.
+  // Setting state in mount effect is intentional: matchMedia is
+  // client-only so we can't know the value during SSR.
   useEffect(() => {
     if (typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setHasHover(true)
     }
   }, [])
@@ -34,7 +37,7 @@ const CustomCursor = () => {
       })
     }
 
-    // Event delegation — works for dynamically rendered elements
+    // Event delegation - works for dynamically rendered elements
     const onMouseOver = (e) => {
       if (e.target.closest(INTERACTIVE_SELECTOR)) {
         ring.classList.add('is-hovering')

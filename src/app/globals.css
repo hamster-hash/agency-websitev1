@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   GLOBAL STYLES — Agency Site
+   GLOBAL STYLES - Agency Site
    Design System: Dark Industrial × Editorial Luxury
    
    HOW TO TWEAK:
@@ -20,21 +20,21 @@
    TO CHANGE FONTS: replace the import URL and update the variables below */
 
 /* ============================================================
-   DESIGN TOKENS — Change these to retheme the entire site
+   DESIGN TOKENS - Change these to retheme the entire site
    ============================================================ */
 :root {
   /* --- Core Colors --- */
-  --color-bg:           #0A0A0A;   /* main background — near black */
+  --color-bg:           #0A0A0A;   /* main background - near black */
   --color-bg-2:         #111111;   /* slightly lighter panels */
   --color-bg-3:         #181818;   /* card backgrounds */
   --color-surface:      #1E1E1E;   /* elevated surfaces */
   --color-border:       #2A2A2A;   /* subtle dividers */
 
-  --color-text-primary: #F0EDE6;   /* warm off-white — main text */
+  --color-text-primary: #F0EDE6;   /* warm off-white - main text */
   --color-text-dim:     #888882;   /* muted labels, captions */
   --color-text-ghost:   #333330;   /* large ghost/watermark text */
 
-  /* --- Accent — Acid Yellow-Green (use SPARINGLY) ---
+  /* --- Accent - Acid Yellow-Green (use SPARINGLY) ---
      TO CHANGE ACCENT: swap this one value, everything updates */
   --color-accent:       #C8F400;
   --color-accent-dim:   rgba(200, 244, 0, 0.12);
@@ -51,7 +51,7 @@
 
   /* --- Typography ---
      Font family CSS vars (--font-display, --font-mono, --font-body) are
-     injected by next/font/google in app/layout.js — see Playfair_Display,
+     injected by next/font/google in app/layout.js - see Playfair_Display,
      IBM_Plex_Mono, DM_Sans setup there. Fallbacks are automatic. */
 
   /* --- Type Scale --- */
@@ -66,7 +66,7 @@
   --text-5xl:  3.75rem;    /* 60px */
   --text-6xl:  5rem;       /* 80px */
   --text-7xl:  7rem;       /* 112px */
-  --text-8xl:  10rem;      /* 160px — ghost/watermark numbers */
+  --text-8xl:  10rem;      /* 160px - ghost/watermark numbers */
 
   /* --- Spacing Scale --- */
   --space-1:  0.25rem;
@@ -231,7 +231,7 @@ button {
    TYPOGRAPHY UTILITIES
    ============================================================ */
 
-/* Display — large editorial headlines */
+/* Display - large editorial headlines */
 .text-display {
   font-family: var(--font-display);
   font-weight: 700;
@@ -246,14 +246,14 @@ button {
   line-height: 1.1;
 }
 
-/* Mono — labels, tags, technical text */
+/* Mono - labels, tags, technical text */
 .text-mono {
   font-family: var(--font-mono);
   font-weight: 400;
   letter-spacing: 0.05em;
 }
 
-/* Accent highlight — the yellow-green pop */
+/* Accent highlight - the yellow-green pop */
 .text-accent { color: var(--color-accent); }
 .text-dim    { color: var(--color-text-dim); }
 
@@ -292,7 +292,7 @@ button {
    BUTTON STYLES
    ============================================================ */
 
-/* Primary CTA — terminal style */
+/* Primary CTA - terminal style */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -312,7 +312,7 @@ button {
   isolation: isolate;
 }
 
-/* Shimmer sweep — pure CSS, translates across on hover */
+/* Shimmer sweep - pure CSS, translates across on hover */
 .btn-primary::before {
   content: '';
   position: absolute;
@@ -357,7 +357,7 @@ button {
 
 
 /* ============================================================
-   HERO — performance hints for the mascot scroll
+   HERO - performance hints for the mascot scroll
    ============================================================ */
 .hero-mascot {
   will-change: transform, opacity;
@@ -372,7 +372,7 @@ button {
 
 
 /* ============================================================
-   DIAGNOSIS CARDS — unique hover per card
+   DIAGNOSIS CARDS - unique hover per card
    ============================================================ */
 .diagnosis-card {
   will-change: transform;
@@ -396,7 +396,7 @@ button {
   transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
 }
 
-/* ── Card 01: Missed Calls — phone ring shake + red pulse ── */
+/* ── Card 01: Missed Calls - phone ring shake + red pulse ── */
 .diagnosis-card-0:hover,
 .diagnosis-card-0.is-hovered {
   border-color: #FF4040 !important;
@@ -424,7 +424,7 @@ button {
   50%      { transform: rotate(0deg); }
 }
 
-/* ── Card 02: Chaos Fire — flicker + orange glow + tilt ── */
+/* ── Card 02: Chaos Fire - flicker + orange glow + tilt ── */
 .diagnosis-card-1:hover,
 .diagnosis-card-1.is-hovered {
   border-color: #FF6B35 !important;
@@ -454,7 +454,7 @@ button {
   75%      { transform: translateY(-4px) scale(1.04); }
 }
 
-/* ── Card 03: The Eye — cyan scan sweep + blink ── */
+/* ── Card 03: The Eye - cyan scan sweep + blink ── */
 .diagnosis-card-2 { position: relative; }
 .diagnosis-card-2::before {
   content: '';
@@ -494,7 +494,7 @@ button {
   45%, 55%      { transform: scaleY(0.1); }
 }
 
-/* ── Card 04: Hourglass — slow flip + purple halo ── */
+/* ── Card 04: Hourglass - slow flip + purple halo ── */
 .diagnosis-card-3:hover,
 .diagnosis-card-3.is-hovered {
   border-color: #7B61FF !important;
@@ -525,7 +525,7 @@ button {
 
 
 /* ============================================================
-   NAVBAR — cream wordmark bar with a warm frosted-glass feel
+   NAVBAR - cream wordmark bar with a warm frosted-glass feel
    The bar sits over a near-black hero, so a translucent cream
    + backdrop-blur reads as glassmorphism without turning muddy.
    ============================================================ */
@@ -541,7 +541,7 @@ button {
   justify-content: space-between;
   gap: var(--space-6);
   padding: 0 var(--space-8);
-  /* Dark glass — matches the overall aesthetic of the site.
+  /* Dark glass - matches the overall aesthetic of the site.
      The cream wordmark (transparent.png) pops against this. */
   background: rgba(18, 18, 18, 0.72);
   border-bottom: 1px solid rgba(200, 244, 0, 0.08);
@@ -742,6 +742,28 @@ button {
   .tlt-grid {
     grid-template-columns: 1fr !important;
   }
+
+  /* New HowIHelp parallax scenes: relax the tall min-height on
+     mobile and shrink + dim the background SVG so text stays
+     the hero on small screens. */
+  .phase-scene {
+    min-height: 0 !important;
+    padding: var(--space-16) 0 !important;
+  }
+  .phase-scene-graphic-wrap {
+    width: 70vw !important;
+    opacity: 0.35 !important;
+    top: auto !important;
+    bottom: 0 !important;
+    height: 60% !important;
+  }
+}
+
+/* SVG scene graphic - the raw <svg> inside the wrapper */
+.scene-graphic {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* Hero mascot: shrink and dim on phones so it doesn't fight the headline */

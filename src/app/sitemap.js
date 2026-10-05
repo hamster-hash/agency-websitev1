@@ -1,7 +1,7 @@
 // app/sitemap.js
 // ============================================================
 // Next.js app-router native sitemap. Served at /sitemap.xml.
-// Currently a single-page site — every meaningful destination
+// Currently a single-page site - every meaningful destination
 // is a hash anchor on the home page, listed with different
 // priorities so crawlers understand structure.
 // ============================================================

@@ -1,11 +1,11 @@
 'use client'
 // components/sections/TestimonialSection.jsx
 // ============================================================
-// TESTIMONIALS — Bold solid-color cards arranged in a grid.
+// TESTIMONIALS - Bold solid-color cards arranged in a grid.
 // Each card auto-flips on its own loop with a randomised
 // stagger so the page is always alive but never synced.
 // Rows drift at slightly different rates while you scroll
-// (subtle parallax — the "mould" effect).
+// (subtle parallax - the "mould" effect).
 //
 // KEY TWEAKS:
 //   - Card content   → edit TESTIMONIALS
@@ -17,20 +17,19 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import CursorGradient from '@/components/ui/CursorGradient'
 
 gsap.registerPlugin(ScrollTrigger)
 
 // ─── Content ────────────────────────────────────────────────
 // Each card = an industry we transformed. No business names, no owner names.
 // Front  = industry + the "before state" they came to us with
-// Back   = the transformation — what we actually built + the result
+// Back   = the transformation - what we actually built + the result
 const TESTIMONIALS = [
   {
     industry: 'Local plumbing',
     region:   'North America',
     before:   'Missed calls every hour.',
-    after:    'We wired a missed-call text-back, a 24/7 booking flow, and a locally-ranked site. Every ring now becomes a job on the calendar — even when the van is underground.',
+    after:    'We wired a missed-call text-back, a 24/7 booking flow, and a locally-ranked site. Every ring now becomes a job on the calendar, even when the van is underground.',
     metric:   '+40% booked jobs',
     color:  '#0E3B2A',
     text:   '#F0B5C4',
@@ -70,7 +69,7 @@ const TESTIMONIALS = [
     industry: 'Landscaping company',
     region:   'Australia',
     before:   'Three-day quote turnaround.',
-    after:    'A templated quoting engine and a CRM pipeline built for the field. Quotes now go out in three minutes. Close rate doubled — same crew, same trucks.',
+    after:    'A templated quoting engine and a CRM pipeline built for the field. Quotes now go out in three minutes. Close rate doubled. Same crew, same trucks.',
     metric:   '2× close rate',
     color:  '#1B4D5A',
     text:   '#F4E4C1',
@@ -80,7 +79,7 @@ const TESTIMONIALS = [
     industry: 'Handmade jewelry brand',
     region:   'Latin America',
     before:   'A site that looked cheaper than the work.',
-    after:    'Rebuilt to match the craft — quiet, considered, expensive. Traffic finally converts. Sales nearly doubled in two months without a single new ad dollar.',
+    after:    'Rebuilt to match the craft: quiet, considered, expensive. Traffic finally converts. Sales nearly doubled in two months without a single new ad dollar.',
     metric:   '+90% online sales',
     color:  '#C97B91',
     text:   '#3A0F1A',
@@ -113,7 +112,7 @@ const Face = ({ children, color, rotated, style }) => (
   </div>
 )
 
-// ─── Front of card — the "BEFORE" state ─────────────────────
+// ─── Front of card - the "BEFORE" state ─────────────────────
 const Front = ({ t }) => (
   <Face color={t.color}>
     {/* tiny label row: BEFORE tag + status dot */}
@@ -199,7 +198,7 @@ const Front = ({ t }) => (
   </Face>
 )
 
-// ─── Back of card — the "AFTER" transformation ──────────────
+// ─── Back of card - the "AFTER" transformation ──────────────
 const Back = ({ t }) => (
   <Face color={t.color} rotated>
     <div style={{
@@ -315,7 +314,7 @@ const TestimonialSection = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
 
-      // 1. AUTO-FLIP — each card on its own loop, randomised offset
+      // 1. AUTO-FLIP - each card on its own loop, randomised offset
       innerRefs.current.forEach((inner, i) => {
         if (!inner) return
         const tl = gsap.timeline({ repeat: -1, delay: Math.random() * 3 + i * 0.4 })
@@ -326,7 +325,7 @@ const TestimonialSection = () => {
           .set(inner, { rotateY: 0 })   // reset for clean repeat
       })
 
-      // 2. ENTRANCE — cards rise + fade in when section enters viewport
+      // 2. ENTRANCE - cards rise + fade in when section enters viewport
       gsap.from(outerRefs.current.filter(Boolean), {
         y: 90,
         opacity: 0,
@@ -350,8 +349,8 @@ const TestimonialSection = () => {
         },
       })
 
-      // 3. ROW PARALLAX — each row drifts at a different rate while
-      //    the section moves through the viewport. Desktop-only —
+      // 3. ROW PARALLAX - each row drifts at a different rate while
+      //    the section moves through the viewport. Desktop-only -
       //    on mobile it fights the natural scroll rhythm and feels
       //    jittery on single-column layouts.
       const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 900
@@ -397,7 +396,6 @@ const TestimonialSection = () => {
         overflow: 'hidden',
       }}
     >
-      <CursorGradient color="#EC4899" opacity={0.26} size={900} />
 
       {/* ambient halos */}
       <div aria-hidden="true" style={{
@@ -467,7 +465,7 @@ const TestimonialSection = () => {
           marginTop:  '18px',
           lineHeight: 1.6,
         }}>
-          Six industries. Six quiet before-and-afters. No names, no logos — the
+          Six industries. Six quiet before-and-afters. No names, no logos. The
           shape of the shift is what matters.
         </p>
       </div>

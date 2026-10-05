@@ -1,7 +1,7 @@
 'use client'
 // components/sections/PackagesSection.jsx
 // ============================================================
-// PACKAGES SECTION — "Pick Your Problem"
+// PACKAGES SECTION - "Pick Your Problem"
 // Three expandable offer cards framed by the CLIENT'S PAIN
 // (not the package name). Price revealed only after expanding.
 //
@@ -17,7 +17,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import CursorGradient from '@/components/ui/CursorGradient'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -58,7 +57,7 @@ const PACKAGES = [
       'Automated Review Extraction',
       'Stripe/PayPal Payment Setup',
     ],
-    accent: '#FF6B35',  // ← different accent per card — orange for urgency
+    accent: 'var(--color-accent)',
   },
   {
     id:       'full',
@@ -75,15 +74,15 @@ const PACKAGES = [
       'Lead Magnet Design',
       'Platform Profile Optimisation',
     ],
-    accent: '#7B61FF',  // ← purple for the premium tier
+    accent: 'var(--color-accent)',
   },
   {
     id:       'diagnostic',
-    problem:  '"Something is wrong with my business — help me fix it. It\'s stale and not growing."',
+    problem:  '"Something is wrong with my business, help me fix it. It\'s stale and not growing."',
     for:      'Established owner stuck in a plateau',
     name:     'Growth Diagnostic',
     phases:   'Audit + Targeted Fix',
-    pitch:    'I will audit your business end-to-end — offer, funnel, ops, content — find the actual bottleneck killing your growth, and install the specific fix. No guessing, no fluff.',
+    pitch:    'I will audit your business end-to-end (offer, funnel, ops, content), find the actual bottleneck killing your growth, and install the specific fix. No guessing, no fluff.',
     includes: [
       'Full Business & Funnel Audit',
       'Bottleneck & Leak Report',
@@ -92,7 +91,7 @@ const PACKAGES = [
       'Marketing & Content Diagnostic',
       'Prioritised 30-Day Fix Roadmap',
     ],
-    accent: '#3DA9FC',  // ← blue for the diagnostic tier
+    accent: 'var(--color-accent)',
   },
 ]
 
@@ -140,7 +139,6 @@ const PackagesSection = () => {
         paddingBottom: 'var(--space-32)',
       }}
     >
-      <CursorGradient color="#FBBF24" opacity={0.26} size={900} />
 
       <div className="container">
 
@@ -178,7 +176,7 @@ const PackagesSection = () => {
                   borderRadius: 'var(--border-radius)',
                   overflow:     'hidden',
                   transition:   'border-color 0.3s ease',
-                  opacity:      0,  // starts hidden — GSAP reveals
+                  opacity:      0,  // starts hidden - GSAP reveals
                 }}
               >
                 {/* ── Card Header (always visible) ─────────────── */}

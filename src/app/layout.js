@@ -46,10 +46,10 @@ const dmSans = DM_Sans({
 })
 
 // ============================================================
-// SEO METADATA — every field is deliberate. Change with care.
-//  - `title.template` gives us "Page name — Re:ACH" on inner pages
+// SEO METADATA - every field is deliberate. Change with care.
+//  - `title.template` gives us "Page name - Re:ACH" on inner pages
 //  - `metadataBase` makes OG/Twitter absolute URLs resolve correctly
-//  - `keywords` are hints only (Google mostly ignores) — the real
+//  - `keywords` are hints only (Google mostly ignores) - the real
 //    SEO work is done via the FAQ copy + JSON-LD below
 // ============================================================
 export const metadata = {
@@ -109,7 +109,7 @@ export const metadata = {
         url: '/smile.webp',
         width: 1200,
         height: 630,
-        alt: 'Re:ACH — Business Engineer',
+        alt: 'Re:ACH · Business Engineer',
       },
     ],
   },
@@ -144,28 +144,87 @@ export const viewport = {
 // ============================================================
 // JSON-LD structured data
 // Three schemas emitted in <head>:
-//   1. Organization — brand identity for Knowledge Panel
-//   2. Service      — the offering (business systemisation)
-//   3. FAQPage      — sourced from lib/faqs.js so it never drifts
-// Rendered via dangerouslySetInnerHTML — this is the standard
+//   1. Organization - brand identity for Knowledge Panel
+//   2. Service      - the offering (business systemisation)
+//   3. FAQPage      - sourced from lib/faqs.js so it never drifts
+// Rendered via dangerouslySetInnerHTML - this is the standard
 // and only reliable way to inject ld+json in Next 15.
 // ============================================================
 const jsonLdOrganization = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': ['Organization', 'ProfessionalService', 'LocalBusiness'],
+  '@id': `${SITE_URL}/#organization`,
   name: 'Re:ACH',
-  alternateName: 'Re:ACH by Raff',
+  alternateName: ['Re:ACH by Raff', 'ReachByRaff'],
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${SITE_URL}/favicon.png`,
+    width: 512,
+    height: 512,
+  },
+  image: `${SITE_URL}/smile.webp`,
   description:
-    'An agency exclusively for business owners. Strategy, automation, and visibility systems that let owners work ON the business, not IN it.',
-  founder: { '@type': 'Person', name: 'Raff' },
-  sameAs: ['https://www.instagram.com/reach_byraff/', 'https://www.youtube.com/@sensei_raff'],
+    'An agency exclusively for business owners. Strategy, automation, and visibility systems that let owners work ON the business, not IN it. Based in San Francisco, serving the US, UK, Canada, and Australia.',
+  founder: { '@type': 'Person', name: 'Raff', jobTitle: 'Business Engineer' },
+  foundingLocation: { '@type': 'Place', name: 'San Francisco, California' },
+  telephone: '+1-415-813-6447',
+  email: 'raff@reachbyraff.com',
+  priceRange: '$$-$$$',
+  currenciesAccepted: 'USD',
+  paymentAccepted: 'Credit Card, Stripe, PayPal, ACH',
+  slogan: 'The transformation every business deserves, and needs.',
+  knowsAbout: [
+    'Business systemisation',
+    'Marketing automation',
+    'Small business operations',
+    'Customer relationship management (CRM)',
+    'Lead generation',
+    'Missed-call text-back',
+    'Content strategy',
+    'Local SEO',
+    'GoHighLevel',
+    'n8n workflow automation',
+    'Next.js web development',
+  ],
+  sameAs: [
+    'https://www.instagram.com/reach_byraff/',
+    'https://www.youtube.com/@sensei_raff',
+    'https://calendly.com/reachbyraff',
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'San Francisco',
+    addressRegion: 'CA',
+    addressCountry: 'US',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 37.7749,
+    longitude: -122.4194,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'San Francisco' },
+    { '@type': 'AdministrativeArea', name: 'San Francisco Bay Area' },
+    { '@type': 'Country', name: 'United States' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Country', name: 'Australia' },
+  ],
   contactPoint: [
     {
       '@type': 'ContactPoint',
+      telephone: '+1-415-813-6447',
       email: 'raff@reachbyraff.com',
       contactType: 'customer support',
+      areaServed: ['US', 'GB', 'CA', 'AU'],
+      availableLanguage: ['English'],
+    },
+    {
+      '@type': 'ContactPoint',
+      telephone: '+1-415-813-6447',
+      contactType: 'sales',
+      areaServed: 'US',
       availableLanguage: ['English'],
     },
   ],
@@ -193,9 +252,9 @@ const jsonLdService = {
     '@type': 'OfferCatalog',
     name: 'Re:ACH transformation phases',
     itemListElement: [
-      { '@type': 'Offer', name: 'Phase 1 — Authority & Strategy', description: 'Positioning, brand, and converting landing page.' },
-      { '@type': 'Offer', name: 'Phase 2 — Chaos-Killer Engine', description: 'Automation, CRM, missed-call text-back, and booking flows.' },
-      { '@type': 'Offer', name: 'Phase 3 — Visibility Architecture', description: 'Content pillars, on-page SEO, and lead-gen infrastructure.' },
+      { '@type': 'Offer', name: 'Phase 1 · Authority & Strategy', description: 'Positioning, brand, and converting landing page.' },
+      { '@type': 'Offer', name: 'Phase 2 · Chaos-Killer Engine', description: 'Automation, CRM, missed-call text-back, and booking flows.' },
+      { '@type': 'Offer', name: 'Phase 3 · Visibility Architecture', description: 'Content pillars, on-page SEO, and lead-gen infrastructure.' },
       { '@type': 'Offer', name: 'Growth Diagnostic', description: 'End-to-end audit + prioritised 30-day fix roadmap.' },
     ],
   },
@@ -215,7 +274,7 @@ const RootLayout = ({ children }) => {
   return (
     <html lang="en" className={`${playfair.variable} ${plexMono.variable} ${dmSans.variable}`}>
       <head>
-        {/* Structured data — see the schema definitions above */}
+        {/* Structured data - see the schema definitions above */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdOrganization) }}
@@ -230,10 +289,10 @@ const RootLayout = ({ children }) => {
         />
       </head>
       <body>
-        {/* Grain film texture over entire site — subtle but makes it feel premium */}
+        {/* Grain film texture over entire site - subtle but makes it feel premium */}
         <GrainOverlay />
 
-        {/* Custom cursor — hidden on mobile automatically via CSS */}
+        {/* Custom cursor - hidden on mobile automatically via CSS */}
         <CustomCursor />
 
         {/* Fixed top navigation */}

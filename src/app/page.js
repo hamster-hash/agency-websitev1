@@ -1,14 +1,14 @@
 // app/page.jsx
 // ============================================================
-// HOME PAGE — assembles all sections in order
+// HOME PAGE - assembles all sections in order
 //
 // SECTION ORDER (change order here to reorder the page):
-//   1. HeroSection        — emotional hook + spotlight
-//   2. DiagnosisSection   — horizontal scroll pain points
-//   3. HowIHelpSection    — pinned phase reveal
-//   4. PhilosophySection  — quote + marquee ticker
-//   5. PackagesSection    — expandable offer cards
-//   6. CTASection         — final call to action
+//   1. HeroSection        - emotional hook + spotlight
+//   2. DiagnosisSection   - horizontal scroll pain points
+//   3. HowIHelpSection    - pinned phase reveal
+//   4. PhilosophySection  - quote + marquee ticker
+//   5. PackagesSection    - expandable offer cards
+//   6. CTASection         - final call to action
 // ============================================================
 
 import HeroSection       from '@/components/sections/HeroSection'
@@ -19,6 +19,7 @@ import PackagesSection   from '@/components/sections/PackagesSection'
 import TestimonialSection from '@/components/sections/TestimonialSection'
 import FAQSection        from '@/components/sections/FAQSection'
 import CTASection        from '@/components/sections/CTASection'
+import BrandMarkSection  from '@/components/sections/BrandMarkSection'
 
 const HomePage = () => {
   return (
@@ -31,6 +32,7 @@ const HomePage = () => {
       <TestimonialSection />
       <FAQSection />
       <CTASection />
+      <BrandMarkSection />
     </>
   )
 }

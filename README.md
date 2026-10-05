@@ -1,4 +1,4 @@
-# Agency Site — Setup & File Map
+# Agency Site - Setup & File Map
 
 ## Quick Start
 
@@ -51,10 +51,10 @@ agency-site/
 
 ### Change Colors
 Edit `styles/globals.css` → `:root` block
-- `--color-accent` = the acid yellow-green (#C8F400) — change this one value to retheme
+- `--color-accent` = the acid yellow-green (#C8F400) - change this one value to retheme
 
 ### Change Copy
-Every section has a `CONTENT` block at the top — edit the arrays/constants there.
+Every section has a `CONTENT` block at the top - edit the arrays/constants there.
 
 ### Change GSAP Timing
 Each section's `useEffect` has commented values explaining what controls speed.

@@ -1,7 +1,7 @@
 'use client'
 // components/sections/FAQSection.jsx
 // ============================================================
-// FAQ SECTION — "The Common Ground"
+// FAQ SECTION - "The Common Ground"
 // SEO-first. Keyword-optimised questions targeting the two
 // niches (coaches/consultants + restaurants/cafés) and the
 // service verticals (systemisation, automation, missed-call
@@ -15,7 +15,6 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import CursorGradient from '@/components/ui/CursorGradient'
 import { FAQS } from '@/lib/faqs'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -59,8 +58,6 @@ const FAQSection = () => {
         paddingBottom: 'var(--space-32)',
       }}
     >
-      <CursorGradient color="#3DA9FC" opacity={0.24} size={880} />
-
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
 
         {/* ── Header ─────────────────────────────────────────── */}
