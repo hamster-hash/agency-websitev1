@@ -22,16 +22,18 @@ gsap.registerPlugin(ScrollTrigger)
 
 // ─── CONTENT ────────────────────────────────────────────────
 
-const HEADLINE        = 'Ready to stop'
-const HEADLINE_ACCENT = 'the chaos?'
-const SUBTEXT         = 'Free 30-minute diagnostic call. No pitch. Just clarity.'
-const CTA_TEXT        = '→ Book your free call'
+const HEADLINE        = 'Stop guessing where'
+const HEADLINE_ACCENT = 'the money’s going.'
+const SUBTEXT         = 'Free 30-minute diagnostic. I’ll test your business before the call and show you the leaks, whether you hire me or not.'
+const CTA_TEXT        = '→ Book your call'
 const CTA_HREF        = 'https://calendly.com/reachbyraff'
 
 const CONTACT_EMAIL         = 'raff@reachbyraff.com'
 const CONTACT_PHONE_DISPLAY = '+1 (415) 813-6447'
 const CONTACT_PHONE_TEL     = '+14158136447'
-const CONTACT_CITY          = 'San Francisco, CA'
+const CONTACT_PHONE_WA      = '14158136447'
+const CONTACT_PHONE_SMS     = '+14158136447'
+const CONTACT_CITY          = 'US hours · built from India'
 
 const SOCIALS = [
   { label: 'Instagram', href: 'https://www.instagram.com/reach_byraff/' },
@@ -155,7 +157,7 @@ const CTASection = () => {
             {CTA_TEXT}
           </a>
 
-          {/* ── Trust strip - one client per city, no cold calls ── */}
+          {/* ── Trust strip - one client per city, homework-first ── */}
           <p className="text-mono" style={{
             marginTop: 'var(--space-8)',
             fontSize:  'var(--text-xs)',
@@ -168,12 +170,69 @@ const CTASection = () => {
           }}>
             one client per city, per industry. we pick you after looking at your potential.
             <br />
-            we never cold call. we do our homework first.
+            no spray-and-pray. every conversation starts with homework.
           </p>
 
-          {/* ── Or email / call ─────────────────────────────────── */}
+          {/* ── Text / WhatsApp / Email / Call ──────────────────── */}
+          <div style={{
+            marginTop: 'var(--space-8)',
+            display:   'flex',
+            flexWrap:  'wrap',
+            gap:       'var(--space-4)',
+            justifyContent: 'center',
+          }}>
+            <a
+              href={`sms:${CONTACT_PHONE_SMS}`}
+              className="text-mono"
+              style={{
+                padding:       '10px 18px',
+                border:        '1px solid var(--color-border)',
+                borderRadius:  '2px',
+                fontSize:      'var(--text-sm)',
+                color:         'var(--color-text-primary)',
+                textDecoration: 'none',
+                letterSpacing: '0.04em',
+              }}
+            >
+              ✉ Text me
+            </a>
+            <a
+              href={`https://wa.me/${CONTACT_PHONE_WA}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-mono"
+              style={{
+                padding:       '10px 18px',
+                border:        '1px solid var(--color-border)',
+                borderRadius:  '2px',
+                fontSize:      'var(--text-sm)',
+                color:         'var(--color-text-primary)',
+                textDecoration: 'none',
+                letterSpacing: '0.04em',
+              }}
+            >
+              ⌁ WhatsApp
+            </a>
+            <a
+              href={`tel:${CONTACT_PHONE_TEL}`}
+              className="text-mono"
+              style={{
+                padding:       '10px 18px',
+                border:        '1px solid var(--color-border)',
+                borderRadius:  '2px',
+                fontSize:      'var(--text-sm)',
+                color:         'var(--color-text-primary)',
+                textDecoration: 'none',
+                letterSpacing: '0.04em',
+              }}
+            >
+              ☏ {CONTACT_PHONE_DISPLAY}
+            </a>
+          </div>
+
+          {/* ── Or email ───────────────────────────────────────── */}
           <p style={{
-            marginTop:  'var(--space-8)',
+            marginTop:  'var(--space-6)',
             fontFamily: 'var(--font-mono)',
             fontSize:   'var(--text-sm)',
             color:      'var(--color-text-dim)',
@@ -190,19 +249,6 @@ const CTASection = () => {
               }}
             >
               {CONTACT_EMAIL}
-            </a>
-            <br />
-            or call{' '}
-            <a
-              href={`tel:${CONTACT_PHONE_TEL}`}
-              style={{
-                color:             'var(--color-text-primary)',
-                textDecoration:    'underline',
-                textUnderlineOffset: '4px',
-                textDecorationColor: 'var(--color-border)',
-              }}
-            >
-              {CONTACT_PHONE_DISPLAY}
             </a>
             {' '}· {CONTACT_CITY}
           </p>

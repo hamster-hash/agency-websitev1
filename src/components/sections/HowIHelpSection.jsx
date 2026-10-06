@@ -155,7 +155,7 @@ const Phase3Scene = () => (
   </svg>
 )
 
-// ─── Phase content — result-first, service-hidden ───────────
+// ─── Phase content. Result-first, service-hidden ────────────
 
 const PHASES = [
   {
@@ -319,7 +319,7 @@ const PhaseScene = ({ phase, index }) => {
             {phase.result}
           </h3>
 
-          {/* Sub-result — one sentence of context */}
+          {/* Sub-result. One sentence of context */}
           <p className="reveal" style={{
             fontFamily: 'var(--font-body)',
             fontSize: 'clamp(1rem, 1.3vw, 1.15rem)',
@@ -331,7 +331,7 @@ const PhaseScene = ({ phase, index }) => {
             {phase.subresult}
           </p>
 
-          {/* Hidden deliverables — the "secret" */}
+          {/* Hidden deliverables. The "secret" */}
           <div className="reveal" style={{
             marginTop: 'var(--space-8)',
             padding: 'var(--space-6)',

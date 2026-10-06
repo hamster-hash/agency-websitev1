@@ -31,20 +31,6 @@ const QUOTE_PARTS = [
   { text: 'has been quietly begging for.', accent: true  },
 ]
 
-// Ticker items - will repeat to fill the screen
-const TICKER_ITEMS = [
-  'TRANSFORMATION FIRST',
-  'NOT A WEBSITE SHOP',
-  'NOT AN AGENCY',
-  'BUSINESS ENGINEER',
-  'SYSTEMS THINKER',
-  'BEYOND THE TECH',
-  'GROWTH PARTNER',
-  'STRATEGY FIRST',
-  'AUTOMATION NATIVE',
-  'CHAOS KILLER',
-]
-
 // ─────────────────────────────────────────────────────────────
 
 const PhilosophySection = () => {
@@ -75,14 +61,12 @@ const PhilosophySection = () => {
     return () => ctx.revert()
   }, [])
 
-  const allTicker = [...TICKER_ITEMS, ...TICKER_ITEMS]
-
   return (
     <section id="philosophy" style={{
       background:     'linear-gradient(175deg, #0C0A14 0%, #100C18 40%, #0B0A12 100%)',
       borderTop:      '1px solid var(--color-border)',
       paddingTop:     'var(--space-32)',
-      paddingBottom:  0,
+      paddingBottom:  'var(--space-32)',
       overflow:       'hidden',
       position:       'relative',
     }}>
@@ -256,60 +240,107 @@ const PhilosophySection = () => {
           </div>
         </div>
 
-        {/* ── Attribution ─────────────────────────────────────── */}
-        <div style={{
-          display:   'flex',
-          alignItems: 'center',
-          gap:        'var(--space-4)',
-          marginTop:  'var(--space-12)',
-          marginBottom: 'var(--space-24)',
+        {/* ── Bio block: the engineer behind your growth ──────── */}
+        <div className="engineer-bio" style={{
+          marginTop:    'var(--space-16)',
+          display:      'grid',
+          gridTemplateColumns: 'auto 1fr',
+          gap:          'clamp(24px, 4vw, 48px)',
+          alignItems:   'start',
+          padding:      'clamp(28px, 3vw, 44px)',
+          border:       '1px solid rgba(200,244,0,0.15)',
+          borderRadius: 'clamp(14px, 1.4vw, 20px)',
+          background:   'rgba(200,244,0,0.03)',
         }}>
-          <div style={{ width: 40, height: 1, background: 'var(--color-border)' }} />
-          <p className="text-mono" style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-dim)' }}>
-            the engineer behind your growth
-          </p>
+          {/* Photo placeholder. Drop /public/raff.jpg to activate */}
+          <div style={{
+            width:  'clamp(140px, 16vw, 200px)',
+            height: 'clamp(140px, 16vw, 200px)',
+            borderRadius: '50%',
+            border: '1px solid rgba(200,244,0,0.3)',
+            overflow: 'hidden',
+            background: 'linear-gradient(135deg, rgba(200,244,0,0.08), rgba(255,255,255,0.02))',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: 'rgba(245,242,236,0.4)',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.68rem',
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            textAlign: 'center',
+            padding: '12px',
+          }}>
+            {/* Replace this div with <Image src="/raff.jpg" ... /> once a real photo is in /public */}
+            your photo
+            <br />
+            here
+          </div>
+
+          <div>
+            <p className="section-label" style={{ marginBottom: 'var(--space-4)' }}>
+              {'// the engineer behind your growth'}
+            </p>
+            <h3 style={{
+              fontFamily: 'var(--font-display)',
+              fontWeight: 400,
+              fontSize:   'clamp(1.8rem, 3.4vw, 2.6rem)',
+              lineHeight: 1.15,
+              color:      'var(--color-text-primary)',
+              margin:     '0 0 var(--space-6)',
+            }}>
+              I’m{' '}
+              <em style={{ color: 'var(--color-accent)', fontStyle: 'italic' }}>Raff.</em>
+            </h3>
+            <p style={{
+              fontFamily: 'var(--font-body)',
+              fontSize:   'clamp(0.98rem, 1.2vw, 1.08rem)',
+              lineHeight: 1.65,
+              color:      'var(--color-text-dim)',
+              margin:     '0 0 var(--space-4)',
+              maxWidth:   '62ch',
+            }}>
+              I spent years studying why small businesses leak money, and it was never
+              “bad websites.” It’s missing systems: the unanswered call, the
+              unasked-for review, the form nobody answers in time.
+            </p>
+            <p style={{
+              fontFamily: 'var(--font-body)',
+              fontSize:   'clamp(0.98rem, 1.2vw, 1.08rem)',
+              lineHeight: 1.65,
+              color:      'var(--color-text-dim)',
+              margin:     '0 0 var(--space-4)',
+              maxWidth:   '62ch',
+            }}>
+              I work exclusively with US local businesses, one per city per industry,
+              and I build every system myself. Based in India, on US hours, fully in your
+              corner. Ask me anything on the diagnostic call, including “why India?”
+            </p>
+            <p style={{
+              fontFamily: 'var(--font-body)',
+              fontSize:   'clamp(0.95rem, 1.1vw, 1.02rem)',
+              lineHeight: 1.65,
+              color:      'var(--color-text-dim)',
+              margin:     0,
+              maxWidth:   '62ch',
+              fontStyle:  'italic',
+            }}>
+              The mascot from my videos? That’s{' '}
+              <span style={{ color: 'var(--color-accent)', fontStyle: 'normal', fontWeight: 600 }}>Sensei.</span>
+              {' '}He yells at me when I cut corners.
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* ── Marquee Ticker Strip ──────────────────────────────── */}
-      {/* 
-        The ticker runs two copies of TICKER_ITEMS to create
-        a seamless infinite loop. Speed = animation-duration in CSS.
-        TO CHANGE SPEED: edit the 25s value below.
-        TO ADD ITEMS: add to TICKER_ITEMS array above.
-      */}
-      <div style={{
-        background:  'var(--color-accent)',
-        padding:     'var(--space-4) 0',
-        overflow:    'hidden',
-        borderTop:   '1px solid rgba(255,255,255,0.1)',
-      }}>
-        <div style={{
-          display:   'flex',
-          whiteSpace: 'nowrap',
-          animation: 'marquee 25s linear infinite', // ← change 25s for speed
-        }}>
-          {allTicker.map((item, idx) => (
-            <span
-              key={idx}
-              className="text-mono"
-              style={{
-                display:    'inline-flex',
-                alignItems: 'center',
-                gap:        'var(--space-4)',
-                color:      'var(--color-bg)',
-                fontSize:   'var(--text-sm)',
-                letterSpacing: '0.1em',
-                padding:    '0 var(--space-8)',
-              }}
-            >
-              {item}
-              {/* Separator dot */}
-              <span style={{ fontSize: '6px', color: 'rgba(0,0,0,0.4)' }}>●</span>
-            </span>
-          ))}
-        </div>
-      </div>
+      <style>{`
+        @media (max-width: 720px) {
+          .engineer-bio {
+            grid-template-columns: 1fr !important;
+            justify-items: start;
+          }
+        }
+      `}</style>
     </section>
   )
 }

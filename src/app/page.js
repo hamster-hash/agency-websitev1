@@ -11,15 +11,17 @@
 //   6. CTASection         - final call to action
 // ============================================================
 
-import HeroSection       from '@/components/sections/HeroSection'
-import DiagnosisSection  from '@/components/sections/DiagnosisSection'
-import HowIHelpSection   from '@/components/sections/HowIHelpSection'
-import PhilosophySection from '@/components/sections/PhilosophySection'
-import PackagesSection   from '@/components/sections/PackagesSection'
-import TestimonialSection from '@/components/sections/TestimonialSection'
-import FAQSection        from '@/components/sections/FAQSection'
-import CTASection        from '@/components/sections/CTASection'
-import BrandMarkSection  from '@/components/sections/BrandMarkSection'
+import HeroSection         from '@/components/sections/HeroSection'
+import DiagnosisSection    from '@/components/sections/DiagnosisSection'
+import HowIHelpSection     from '@/components/sections/HowIHelpSection'
+import PhilosophySection   from '@/components/sections/PhilosophySection'
+import PackagesSection     from '@/components/sections/PackagesSection'
+import NewServicesSection  from '@/components/sections/NewServicesSection'
+import TestimonialSection  from '@/components/sections/TestimonialSection'
+import FAQSection          from '@/components/sections/FAQSection'
+import GuaranteeSection    from '@/components/sections/GuaranteeSection'
+import CTASection          from '@/components/sections/CTASection'
+import BrandMarkSection    from '@/components/sections/BrandMarkSection'
 
 const HomePage = () => {
   return (
@@ -29,8 +31,10 @@ const HomePage = () => {
       <HowIHelpSection />
       <PhilosophySection />
       <PackagesSection />
+      <NewServicesSection />
       <TestimonialSection />
       <FAQSection />
+      <GuaranteeSection />
       <CTASection />
       <BrandMarkSection />
     </>

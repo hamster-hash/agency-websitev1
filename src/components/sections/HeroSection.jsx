@@ -30,15 +30,17 @@ gsap.registerPlugin(ScrollTrigger)
 // ─── CONTENT - edit your copy here ──────────────────────────
 
 const HEADLINE_LINES = [
-  ['The', { word: 'transformation', altFont: true }],
-  ['every', 'business', 'deserves,'],
-  ['and', 'needs.'],
+  ['Your', 'business', { word: 'leaks', altFont: true }],
+  ['money', 'every', 'day.'],
+  ['I', 'find', 'the', 'leaks,'],
+  ['seal', 'them', 'in', '5', 'days.'],
 ]
 
-const SUBHEADLINE_LEAD = `You didn't build a business to babysit it.`
-const SUBHEADLINE_TAIL = `Work ON it, not IN it. Systems make that possible.`
+const SUBHEADLINE_LEAD = `Missed calls. Silent forms. A Google profile your competitors outrank.`
+const SUBHEADLINE_TAIL = `I test your business like an engineer, show you exactly where the money's going, and install the system that stops it. Not an agency. Not a freelancer. An engineer who gives a damn.`
 
-const CTA_TEXT = `→ let's diagnose your business`
+const CTA_TEXT = `→ Book a free diagnostic call`
+const CTA_SUB  = `Systems from $500. Audits are free.`
 
 // Cheeky label above the mascot
 const MASCOT_LABEL = `Heyya fellas, I am Raff`
@@ -370,9 +372,10 @@ const HeroSection = () => {
               style={{
                 display:       'flex',
                 flexWrap:      'wrap',
-                gap:           '0.6em',
-                lineHeight:    1.05,
-                overflow:      'hidden',
+                columnGap:     '0.55em',
+                rowGap:        '0.1em',
+                lineHeight:    1.1,
+                overflow:      'visible',
                 paddingBottom: '0.05em',
               }}
             >
@@ -389,7 +392,7 @@ const HeroSection = () => {
                     ref={el => wordRefs.current[currentIdx] = el}
                     className="text-display"
                     style={{
-                      fontSize:      'clamp(2.4rem, 6.5vw, 5.5rem)',
+                      fontSize:      'clamp(2rem, 5.4vw, 4.4rem)',
                       display:       'inline-block',
                       letterSpacing: '-0.02em',
                       fontFamily:    isAltFont ? 'var(--font-mono)' : undefined,
@@ -416,8 +419,8 @@ const HeroSection = () => {
           ref={subheadlineRef}
           className="hero-sub"
           style={{
-            marginTop:  'var(--space-8)',
-            maxWidth:   '52ch',
+            marginTop:  'var(--space-6)',
+            maxWidth:   '58ch',
           }}
         >
           {/* Lead - small, mono, uppercase, accent-tinted. Word-split reveal. */}
@@ -469,13 +472,28 @@ const HeroSection = () => {
         <div
           ref={ctaRef}
           style={{
-            marginTop: 'var(--space-12)',
-            opacity:   0,
+            marginTop:    'var(--space-10)',
+            marginBottom: 'var(--space-16)',
+            display:       'flex',
+            flexDirection: 'column',
+            alignItems:    'flex-start',
+            gap:           'var(--space-4)',
+            opacity:       0,
           }}
         >
-          <a href="#packages" className="btn-primary">
+          <a href="#cta" className="btn-primary">
             {CTA_TEXT}
           </a>
+          <p style={{
+            margin:        0,
+            fontFamily:    'var(--font-mono)',
+            fontSize:      'clamp(0.72rem, 0.9vw, 0.82rem)',
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            color:         'var(--color-text-dim)',
+          }}>
+            {CTA_SUB}
+          </p>
         </div>
 
         {/* ── Scroll indicator ──────────────────────────────── */}
