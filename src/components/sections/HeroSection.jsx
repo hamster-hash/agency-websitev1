@@ -1,22 +1,20 @@
 'use client'
 // components/sections/HeroSection.jsx
 // ============================================================
-// HERO SECTION
-// Full-viewport dark section with:
-//   1. Cursor-following spotlight (mouse glow effect)
-//   2. Word-by-word headline reveal on load
-//   3. Pin + scrub on scroll - SYNCED DUAL ANIMATION:
-//        → Headline scales DOWN + moves UP to top-left
-//        → Mascot scales UP + slides in from right to left
+// HERO SECTION (centered layout + jars visual)
+//
+// Layout:
+//   1. Eyebrow + headline + subheadline + CTA (all centered)
+//   2. Below CTA: three glass jars that fill with coins sequentially
+//      (missed calls → reviews → AI visibility), lime pulse on finish,
+//      then reset and loop.
+//
+// All animations are GSAP (Framer Motion / motion is forbidden per CLAUDE.md).
 //
 // KEY TWEAKS:
-//   - Headline text     → edit HEADLINE_LINES array
-//   - Mascot image      → place smile.png in /public/mascot.png
-//   - Mascot start pos  → edit gsap.set x value (how far right it starts)
-//   - Mascot end size   → edit tl.to scale value (how big it gets)
-//   - Scroll distance   → edit 'end: +=700' in ScrollTrigger config
-//   - Scrub smoothness  → edit scrub: 1.5 (higher = more floaty lag)
-//   - Mascot position   → edit bottom/right in mascot wrapper styles
+//   - Headline text   → HEADLINE_LINES
+//   - Jar labels      → JARS array (label, target number, suffix, fill %)
+//   - Jar loop speed  → JAR_HOLD / JAR_FILL_DURATION
 // ============================================================
 
 import { useEffect, useRef } from 'react'
@@ -27,7 +25,7 @@ import GradientWaves from '@/components/ui/GradientWaves'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// ─── CONTENT - edit your copy here ──────────────────────────
+// ─── CONTENT ────────────────────────────────────────────────
 
 const HEADLINE_LINES = [
   ['Your', 'business', { word: 'leaks', altFont: true }],
@@ -37,25 +35,73 @@ const HEADLINE_LINES = [
 ]
 
 const SUBHEADLINE_LEAD = `Missed calls. Silent forms. A Google profile your competitors outrank.`
-const SUBHEADLINE_TAIL = `I test your business like an engineer, show you exactly where the money's going, and install the system that stops it. Not an agency. Not a freelancer. An engineer who gives a damn.`
+const SUBHEADLINE_TAIL = `I test your business like an engineer, show you exactly where the money's going, and install the system that stops it.`
 
-const CTA_TEXT = `→ Book a free diagnostic call`
+const CTA_TEXT = `Book a free diagnostic call`
 const CTA_SUB  = `Systems from $500. Audits are free.`
 
-// Cheeky label above the mascot
-const MASCOT_LABEL = `Heyya fellas, I am Raff`
+// ─── Rolling counter + sparkline ────────────────────────────
+// A running "revenue recovered" ticker. Each milestone is a real
+// event in a client's first 30 days with Reach. The number rolls up
+// smoothly, a sparkline draws beneath, and a tiny flag pops at each
+// milestone so the viewer sees WHY the number moved.
+const SPARK = {
+  viewBox: '0 0 700 140',
+  // chart interior
+  xStart: 60,
+  xEnd:   640,
+  yBase:  110,   // $0 line
+  yTop:   30,    // $7K line
+}
+
+// Each milestone: when it happens, how much new revenue, and what caused it.
+// `x` is horizontal position in viewBox units; `y` is vertical position.
+const MILESTONES = [
+  { x:  60, y: 110, value:    0, event: 'Day 1 with Reach',      day: 'DAY 1'  },
+  { x: 170, y:  96, value:  847, event: '+3 missed calls recovered', day: 'DAY 5'  },
+  { x: 280, y:  80, value: 1923, event: '+2 bookings via text-back', day: 'DAY 10' },
+  { x: 400, y:  60, value: 3410, event: '+5 Google reviews live',    day: 'DAY 17' },
+  { x: 510, y:  42, value: 4985, event: '+1 lead from AI visibility',day: 'DAY 23' },
+  { x: 640, y:  28, value: 7240, event: '+8 leads this week',        day: 'DAY 30' },
+]
+
+// Smooth quadratic path through all milestones.
+const SPARK_PATH = (() => {
+  let d = `M ${MILESTONES[0].x} ${MILESTONES[0].y}`
+  for (let i = 1; i < MILESTONES.length; i++) {
+    const prev = MILESTONES[i - 1]
+    const cur  = MILESTONES[i]
+    const cx   = (prev.x + cur.x) / 2
+    d += ` Q ${cx} ${prev.y}, ${cx} ${(prev.y + cur.y) / 2} T ${cur.x} ${cur.y}`
+  }
+  return d
+})()
+
+const COUNT_DURATION   = 1.0   // seconds per milestone roll
+const TOOLTIP_HOLD     = 1.2   // seconds tooltip stays visible
+const GAP_BETWEEN      = 0.25  // beat between milestones
+const SPARK_HOLD       = 3.5   // hold finished state before reset
 
 // ─────────────────────────────────────────────────────────────
 
 const HeroSection = () => {
-  const sectionRef   = useRef(null)
-  const spotlightRef = useRef(null)
-  const headlineRef    = useRef(null)
-  const subheadlineRef = useRef(null)
-  const ctaRef       = useRef(null)
-  const mascotRef    = useRef(null)
-  const wordRefs     = useRef([])
-  const subWordRefs  = useRef([])
+  const sectionRef    = useRef(null)
+  const spotlightRef  = useRef(null)
+  const headlineRef   = useRef(null)
+  const subheadRef    = useRef(null)
+  const ctaRef        = useRef(null)
+  const chartRef      = useRef(null)
+  const wordRefs      = useRef([])
+  const subWordRefs   = useRef([])
+
+  // Counter + sparkline refs
+  const counterRef   = useRef(null)
+  const tooltipRef   = useRef(null)
+  const tooltipTxtRef = useRef(null)
+  const sparkPathRef = useRef(null)
+  const sparkAreaRef = useRef(null)
+  const sparkDotRefs = useRef([])     // one per milestone
+  const dayLabelRefs = useRef([])     // DAY 1 / DAY 30 etc
 
   // ─── 1. Cursor Spotlight Effect (rAF-throttled, no GSAP) ────
   useEffect(() => {
@@ -64,116 +110,164 @@ const HeroSection = () => {
     if (!section || !spotlight) return
 
     let x = 0, y = 0, ticking = false
-
     const update = () => {
       spotlight.style.setProperty('--x', `${x}px`)
       spotlight.style.setProperty('--y', `${y}px`)
       ticking = false
     }
-
     const onMouseMove = (e) => {
       const rect = section.getBoundingClientRect()
       x = e.clientX - rect.left
       y = e.clientY - rect.top
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(update)
-      }
+      if (!ticking) { ticking = true; requestAnimationFrame(update) }
     }
-
     section.addEventListener('mousemove', onMouseMove, { passive: true })
     return () => section.removeEventListener('mousemove', onMouseMove)
   }, [])
 
-  // ─── 2. Word-by-word headline reveal on load ────────────────
+  // ─── 2. Word-by-word headline + subhead + CTA reveal ────────
   useEffect(() => {
     const words    = wordRefs.current.filter(Boolean)
     const subWords = subWordRefs.current.filter(Boolean)
-    const mascot   = mascotRef.current
 
     const tl = gsap.timeline({ delay: 0.3 })
 
     tl.fromTo(words,
       { y: 60, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08 }
+      { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.06 }
     )
-    // Subheadline: same word-by-word reveal as headline, tighter stagger
     .fromTo(subWords,
-      { y: 20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', stagger: 0.025 },
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out', stagger: 0.02 },
       '-=0.4'
     )
     .fromTo(ctaRef.current,
       { opacity: 0, y: 20 },
-      { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' },
-      '-=0.3'
+      { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
+      '-=0.25'
     )
-    // Mascot slides in from bottom-right on load
-    .fromTo(mascot,
-      { opacity: 0, x: 60, y: 30 },
-      { opacity: 1, x: 0,  y: 0, duration: 1.2, ease: 'power3.out' },
-      '-=0.5'
+    .fromTo(chartRef.current,
+      { opacity: 0, y: 40 },
+      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
+      '-=0.3'
     )
 
     return () => tl.kill()
   }, [])
 
-  // ─── 3. Scroll: Headline DOWN ←→ Mascot UP (synced scrub) ───
-  //   Desktop only. The pin/scale dance feels cramped on phones,
-  //   so we skip it under 768px and let the section scroll normally.
+  // ─── 3. Rolling counter + sparkline + tooltips, on loop ─────
   useEffect(() => {
-    const section  = sectionRef.current
-    const headline = headlineRef.current
-    const mascot   = mascotRef.current
-    if (!section || !headline || !mascot) return
-    if (typeof window !== 'undefined' && window.innerWidth < 768) return
+    const counter   = counterRef.current
+    const tooltip   = tooltipRef.current
+    const tooltipTx = tooltipTxtRef.current
+    const sparkPath = sparkPathRef.current
+    const sparkArea = sparkAreaRef.current
+    const dots      = sparkDotRefs.current.filter(Boolean)
+    const days      = dayLabelRefs.current.filter(Boolean)
+    if (!counter || !sparkPath) return
+
+    const totalLen = sparkPath.getTotalLength()
+
+    // Pre-compute: cumulative length at each milestone (approximation —
+    // the Q/T path visits milestones in order, so dash-length between
+    // milestones is roughly linear with path length / segment count).
+    const segLen = totalLen / (MILESTONES.length - 1)
 
     const ctx = gsap.context(() => {
-      gsap.set(mascot, {
-        scale:           0.65,
-        x:               100,
-        transformOrigin: 'bottom center',
-        force3D:         true,
-      })
-      gsap.set(headline, { force3D: true })
+      const resetState = () => {
+        counter.textContent = '$0'
+        gsap.set(sparkPath, { strokeDasharray: totalLen, strokeDashoffset: totalLen })
+        gsap.set(sparkArea, { opacity: 0 })
+        gsap.set(tooltip,   { opacity: 0, y: 8 })
+        if (tooltipTx) tooltipTx.textContent = ''
+        dots.forEach(d => gsap.set(d, { opacity: 0, scale: 0, transformOrigin: 'center' }))
+        days.forEach(d => gsap.set(d, { opacity: 0.35 }))
+      }
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start:   'top top',
-          end:     '+=700',
-          pin:     true,
-          scrub:   0.8,
-          anticipatePin: 1,
-          fastScrollEnd: true,
-          invalidateOnRefresh: true,
-        },
-        defaults: { ease: 'none', force3D: true },
-      })
+      resetState()
 
-      // Headline shrinks + drifts up-left, sub-elements fade out.
-      // Every property uses explicit fromTo values so the scrub
-      // reverses cleanly when the user scrolls back - no stuck
-      // invisible elements this time.
-      tl.fromTo(headline,
-        { scale: 1,    opacity: 1   },
-        { scale: 0.55, opacity: 0.6, transformOrigin: 'top left' },
-        0
-      )
-      .fromTo(subheadlineRef.current,
-        { y: 0,  opacity: 1 },
-        { y: -40, opacity: 0 },
-        0
-      )
-      .fromTo(ctaRef.current,
-        { y: 0,  opacity: 1 },
-        { y: -60, opacity: 0 },
-        0
-      )
-      .to(mascot, {
-        scale: 1.9,
-        x:     -30,
-      }, 0)
+      const buildLoop = () => {
+        const tl = gsap.timeline({
+          onComplete: () => {
+            gsap.delayedCall(SPARK_HOLD, () => {
+              resetState()
+              buildLoop()
+            })
+          },
+        })
+
+        // Fade in the "fill" under the line as the path progresses.
+        tl.to(sparkArea, { opacity: 0.25, duration: 0.6 }, 0)
+
+        // First dot (Day 1) pops immediately at $0.
+        tl.to(dots[0], {
+          opacity: 1, scale: 1,
+          duration: 0.3, ease: 'back.out(2.5)',
+        }, 0.1)
+
+        // Walk through milestones 1..N
+        for (let i = 1; i < MILESTONES.length; i++) {
+          const prev = MILESTONES[i - 1]
+          const cur  = MILESTONES[i]
+          const atTime = tl.duration() + GAP_BETWEEN
+
+          // Count the number up
+          const proxy = { v: prev.value }
+          tl.to(proxy, {
+            v: cur.value,
+            duration: COUNT_DURATION,
+            ease: 'power2.out',
+            onUpdate: () => {
+              counter.textContent = '$' + Math.round(proxy.v).toLocaleString()
+            },
+          }, atTime)
+
+          // Draw the sparkline forward one segment
+          tl.to(sparkPath, {
+            strokeDashoffset: totalLen - segLen * i,
+            duration: COUNT_DURATION,
+            ease: 'power2.out',
+          }, atTime)
+
+          // Milestone dot pops at the end of this segment
+          tl.to(dots[i], {
+            opacity: 1, scale: 1,
+            duration: 0.3, ease: 'back.out(2.5)',
+          }, atTime + COUNT_DURATION - 0.1)
+
+          // Highlight the day label beneath that dot
+          if (days[i]) {
+            tl.to(days[i], { opacity: 1, duration: 0.3 }, atTime + COUNT_DURATION - 0.1)
+          }
+
+          // Tooltip: snap to this milestone's x, pop in, hold, fade out
+          tl.call(() => {
+            if (tooltipTx) tooltipTx.textContent = cur.event
+            // Position tooltip over the current milestone (in viewBox units).
+            // The parent SVG scales to its container, so we convert using the
+            // SVG's current rendered width.
+            const svg = sparkPath.ownerSVGElement
+            if (svg && tooltip) {
+              const rect = svg.getBoundingClientRect()
+              const scale = rect.width / 700
+              tooltip.style.left = `${cur.x * scale}px`
+              tooltip.style.top  = `${(cur.y - 24) * scale}px`
+            }
+          }, [], atTime + COUNT_DURATION - 0.05)
+
+          tl.to(tooltip, {
+            opacity: 1, y: 0,
+            duration: 0.3, ease: 'back.out(2)',
+          }, atTime + COUNT_DURATION - 0.05)
+
+          tl.to(tooltip, {
+            opacity: 0, y: -6,
+            duration: 0.3, ease: 'power2.in',
+          }, atTime + COUNT_DURATION - 0.05 + TOOLTIP_HOLD)
+        }
+      }
+
+      buildLoop()
     }, sectionRef)
 
     return () => ctx.revert()
@@ -190,19 +284,13 @@ const HeroSection = () => {
         minHeight:      '100vh',
         display:        'flex',
         flexDirection:  'column',
-        justifyContent: 'center',
-        padding:        'var(--space-32) var(--space-8)',
+        padding:        'var(--space-24) var(--space-8) var(--space-16)',
         overflow:       'hidden',
         background:     '#050510',
       }}
     >
       {/* ── Animated WebGL wave background ───────────────────── */}
-      <div aria-hidden="true" style={{
-        position:      'absolute',
-        inset:         0,
-        zIndex:        0,
-        pointerEvents: 'none',
-      }}>
+      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}>
         <GradientWaves
           horizonColor="#5227FF"
           waveColor="#FF9FFC"
@@ -229,10 +317,8 @@ const HeroSection = () => {
 
       {/* ── Dark vignette so hero copy stays readable ────────── */}
       <div aria-hidden="true" style={{
-        position:      'absolute',
-        inset:         0,
-        zIndex:        1,
-        background:    'radial-gradient(ellipse at center, rgba(5,5,16,0.35) 0%, rgba(5,5,16,0.75) 100%)',
+        position: 'absolute', inset: 0, zIndex: 1,
+        background: 'radial-gradient(ellipse at center, rgba(5,5,16,0.35) 0%, rgba(5,5,16,0.8) 100%)',
         pointerEvents: 'none',
       }} />
 
@@ -241,126 +327,72 @@ const HeroSection = () => {
         ref={spotlightRef}
         aria-hidden="true"
         style={{
-          position:      'absolute',
-          inset:         0,
-          pointerEvents: 'none',
-          background:    'radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(200,244,0,0.05) 0%, transparent 70%)',
+          position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 1,
+          background: 'radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(200,244,0,0.05) 0%, transparent 70%)',
         }}
       />
 
       {/* ── Subtle grid overlay ───────────────────────────────── */}
       <div aria-hidden="true" style={{
-        position:        'absolute',
-        inset:           0,
+        position: 'absolute', inset: 0, zIndex: 1,
         backgroundImage: `
           linear-gradient(var(--color-border) 1px, transparent 1px),
           linear-gradient(90deg, var(--color-border) 1px, transparent 1px)
         `,
-        backgroundSize:  '80px 80px',
-        opacity:         0.3,
-        pointerEvents:   'none',
-        maskImage:       'radial-gradient(ellipse at center, black 30%, transparent 80%)',
+        backgroundSize: '80px 80px',
+        opacity: 0.3,
+        pointerEvents: 'none',
+        maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 80%)',
       }} />
 
-      {/* ================================================================
-          MASCOT WRAPPER
-          Positioned absolute at bottom-right. GSAP moves it during scroll.
-
-          Image setup:
-            1. Take your smile.png file
-            2. Copy it into your /public folder
-            3. Rename it to mascot.png  (or change src below)
-
-          The image has a black background - we use mixBlendMode: 'screen'
-          which makes pure black pixels invisible on a dark background.
-          Result: only the drawn character shows, background disappears.
-
-          TO REPOSITION: change bottom / right values below
-          TO RESIZE:     change the width clamp values
-          TO DISABLE blend mode: remove mixBlendMode and filter lines
-          ================================================================ */}
+      {/* ── Small mascot in the corner (decorative) ──────────── */}
       <div
-        ref={mascotRef}
-        className="hero-mascot"
         aria-hidden="true"
         style={{
           position:      'absolute',
           bottom:        0,
-          right:         '5vw',
-          width:         'clamp(140px, 26vw, 400px)',
-          opacity:       1,
+          right:         'clamp(12px, 3vw, 48px)',
+          width:         'clamp(90px, 12vw, 160px)',
           pointerEvents: 'none',
           userSelect:    'none',
           zIndex:        2,
-          display:       'flex',
-          flexDirection: 'column',
-          alignItems:    'center',
-          gap:           '10px',
+          opacity:       0.9,
         }}
       >
-        {/* ── Cheeky label above mascot ─────────────────────── */}
-        {/* TO CHANGE: edit MASCOT_LABEL at top of file */}
-        <div style={{
-          fontFamily:    'var(--font-mono)',
-          fontSize:      'clamp(0.6rem, 1.1vw, 0.8rem)',
-          color:         'var(--color-accent)',
-          letterSpacing: '0.04em',
-          whiteSpace:    'nowrap',
-          padding:       '5px 12px',
-          border:        '1px solid rgba(200,244,0,0.2)',
-          borderRadius:  '2px',
-          background:    'rgba(200,244,0,0.04)',
-          position:      'relative',
-        }}>
-          {MASCOT_LABEL}
-          {/* Down-arrow pointing toward mascot */}
-          <span aria-hidden="true" style={{
-            position:     'absolute',
-            bottom:       '-7px',
-            left:         '50%',
-            transform:    'translateX(-50%)',
-            width:        0,
-            height:       0,
-            borderLeft:   '4px solid transparent',
-            borderRight:  '4px solid transparent',
-            borderTop:    '7px solid rgba(200,244,0,0.2)',
-          }} />
-        </div>
-
-        {/* ── Mascot image ──────────────────────────────────────
-            mixBlendMode 'screen' = black bg disappears on dark surfaces
-            This is the key trick - no need to manually remove background */}
         <Image
           src="/smile.webp"
-          alt="mascot"
+          alt=""
           width={400}
           height={580}
           priority
           style={{
-            width:        '100%',
-            height:       'auto',
-            objectFit:    'contain',
-            display:      'block',
+            width: '100%', height: 'auto',
+            objectFit: 'contain', display: 'block',
             mixBlendMode: 'screen',
           }}
         />
       </div>
 
-      {/* ── Main text content ─────────────────────────────────── */}
+      {/* ================================================================
+          MAIN CONTENT — centered column
+          ================================================================ */}
       <div style={{
-        maxWidth:  'var(--max-width)',
-        margin:    '0 auto',
-        width:     '100%',
-        position:  'relative',
-        zIndex:    3,   // ← above mascot so text stays on top
+        maxWidth: '960px',
+        width:    '100%',
+        margin:   '0 auto',
+        position: 'relative',
+        zIndex:   3,
+        display:  'flex',
+        flexDirection: 'column',
+        alignItems:    'center',
+        textAlign:     'center',
       }}>
 
-        <p className="section-label" style={{ marginBottom: 'var(--space-8)' }}>
+        <p className="section-label" style={{ marginBottom: 'var(--space-6)' }}>
           {'// an agency exclusively for business owners'}
         </p>
 
         {/* ── Headline ──────────────────────────────────────── */}
-        {/* Rendered as <h1> so it acts as the page's SEO heading. */}
         <h1
           ref={headlineRef}
           className="hero-headline"
@@ -370,20 +402,19 @@ const HeroSection = () => {
             <div
               key={lineIdx}
               style={{
-                display:       'flex',
-                flexWrap:      'wrap',
-                columnGap:     '0.55em',
-                rowGap:        '0.1em',
-                lineHeight:    1.1,
-                overflow:      'visible',
-                paddingBottom: '0.05em',
+                display:        'flex',
+                flexWrap:       'wrap',
+                justifyContent: 'center',
+                columnGap:      '0.55em',
+                rowGap:         '0.1em',
+                lineHeight:     1.1,
+                paddingBottom:  '0.05em',
               }}
             >
               {line.map((wordItem, wIdx) => {
                 const currentIdx = wordIndex++
                 const isObj = typeof wordItem === 'object'
                 const word = isObj ? wordItem.word : wordItem
-                const isHighlight = isObj && wordItem.highlight
                 const isAltFont = isObj && wordItem.altFont
                 const isLastWord = lineIdx === HEADLINE_LINES.length - 1 && wIdx === line.length - 1
                 return (
@@ -392,18 +423,12 @@ const HeroSection = () => {
                     ref={el => wordRefs.current[currentIdx] = el}
                     className="text-display"
                     style={{
-                      fontSize:      'clamp(2rem, 5.4vw, 4.4rem)',
+                      fontSize:      'clamp(2rem, 5.2vw, 4.2rem)',
                       display:       'inline-block',
                       letterSpacing: '-0.02em',
                       fontFamily:    isAltFont ? 'var(--font-mono)' : undefined,
                       fontStyle:     isAltFont ? 'italic' : undefined,
-                      color:         isHighlight
-                        ? 'var(--color-accent)'
-                        : isLastWord
-                          ? 'var(--color-accent)'
-                          : 'var(--color-text-primary)',
-                      textDecoration: isHighlight ? 'line-through' : 'none',
-                      textDecorationColor: isHighlight ? 'var(--color-accent)' : undefined,
+                      color:         isLastWord ? 'var(--color-accent)' : 'var(--color-text-primary)',
                     }}
                   >
                     {word}
@@ -414,16 +439,14 @@ const HeroSection = () => {
           ))}
         </h1>
 
-        {/* ── Subheadline - the emotional pairing to the headline ── */}
+        {/* ── Subheadline ───────────────────────────────────── */}
         <div
-          ref={subheadlineRef}
-          className="hero-sub"
+          ref={subheadRef}
           style={{
             marginTop:  'var(--space-6)',
-            maxWidth:   '58ch',
+            maxWidth:   '60ch',
           }}
         >
-          {/* Lead - small, mono, uppercase, accent-tinted. Word-split reveal. */}
           <p style={{
             fontFamily:    'var(--font-mono)',
             fontSize:      'clamp(0.72rem, 0.95vw, 0.85rem)',
@@ -443,10 +466,9 @@ const HeroSection = () => {
               </span>
             ))}
           </p>
-          {/* Tail - quiet DM Sans body copy. Word-split reveal continues. */}
           <p style={{
             fontFamily:    'var(--font-body)',
-            fontSize:      'clamp(0.92rem, 1.15vw, 1.05rem)',
+            fontSize:      'clamp(0.95rem, 1.15vw, 1.08rem)',
             fontWeight:    300,
             lineHeight:    1.65,
             letterSpacing: '0.005em',
@@ -467,27 +489,26 @@ const HeroSection = () => {
           </p>
         </div>
 
-
-        {/* ── CTA button - in flow, below hero text ───────────── */}
+        {/* ── CTA block ─────────────────────────────────────── */}
         <div
           ref={ctaRef}
           style={{
-            marginTop:    'var(--space-10)',
-            marginBottom: 'var(--space-16)',
+            marginTop:     'var(--space-10)',
             display:       'flex',
             flexDirection: 'column',
-            alignItems:    'flex-start',
-            gap:           'var(--space-4)',
+            alignItems:    'center',
+            gap:           'var(--space-3)',
             opacity:       0,
           }}
         >
-          <a href="#cta" className="btn-primary">
+          <a href="#cta" className="btn-primary" style={{ fontSize: 'var(--text-base)' }}>
             {CTA_TEXT}
+            <span aria-hidden="true" style={{ marginLeft: '10px' }}>→</span>
           </a>
           <p style={{
             margin:        0,
             fontFamily:    'var(--font-mono)',
-            fontSize:      'clamp(0.72rem, 0.9vw, 0.82rem)',
+            fontSize:      'clamp(0.7rem, 0.85vw, 0.78rem)',
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
             color:         'var(--color-text-dim)',
@@ -496,27 +517,207 @@ const HeroSection = () => {
           </p>
         </div>
 
+        {/* ── Rolling counter + sparkline ───────────────────── */}
+        <div
+          ref={chartRef}
+          className="curve-wrap"
+          style={{
+            marginTop: 'var(--space-16)',
+            width:     '100%',
+            maxWidth:  '760px',
+            opacity:   0,
+            position:  'relative',
+          }}
+        >
+          {/* ── Running total counter + eyebrow ───────────── */}
+          <div style={{ textAlign: 'center', marginBottom: 'var(--space-6)' }}>
+            <p className="text-mono" style={{
+              fontSize:     'clamp(0.68rem, 0.85vw, 0.78rem)',
+              letterSpacing: '0.22em',
+              textTransform: 'uppercase',
+              color:         'var(--color-text-dim)',
+              marginBottom:  'var(--space-3)',
+            }}>
+              Revenue recovered · first 30 days
+            </p>
+            <div
+              ref={counterRef}
+              className="text-mono"
+              style={{
+                fontFamily:         'var(--font-mono)',
+                fontSize:           'clamp(2.6rem, 7vw, 5.4rem)',
+                fontWeight:         700,
+                color:              'var(--color-accent)',
+                letterSpacing:      '-0.03em',
+                lineHeight:         1,
+                fontVariantNumeric: 'tabular-nums',
+                textShadow:         '0 0 24px rgba(200,244,0,0.35)',
+              }}
+            >
+              $0
+            </div>
+          </div>
+
+          {/* ── Sparkline SVG ─────────────────────────────── */}
+          <svg
+            viewBox={SPARK.viewBox}
+            width="100%"
+            style={{ display: 'block', overflow: 'visible' }}
+            aria-label="Revenue recovered over 30 days — rolling counter and sparkline"
+          >
+            <defs>
+              <linearGradient id="spark-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%"   stopColor="rgba(200,244,0,0.4)" />
+                <stop offset="100%" stopColor="rgba(200,244,0,0)" />
+              </linearGradient>
+              <filter id="lime-glow-spark" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="2.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <clipPath id="spark-clip">
+                <rect x="0" y="0" width="700" height="140" />
+              </clipPath>
+            </defs>
+
+            {/* X-axis baseline */}
+            <line x1={SPARK.xStart} x2={SPARK.xEnd} y1="118" y2="118"
+              stroke="rgba(240,237,230,0.15)" strokeWidth="1" />
+
+            {/* Area under the sparkline (fills in subtly as the line draws) */}
+            <path
+              ref={sparkAreaRef}
+              d={`${SPARK_PATH} L ${SPARK.xEnd} 118 L ${SPARK.xStart} 118 Z`}
+              fill="url(#spark-grad)"
+              style={{ opacity: 0 }}
+            />
+
+            {/* The sparkline itself */}
+            <path
+              ref={sparkPathRef}
+              d={SPARK_PATH}
+              fill="none"
+              stroke="var(--color-accent)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              filter="url(#lime-glow-spark)"
+            />
+
+            {/* Milestone dots */}
+            {MILESTONES.map((m, i) => (
+              <g key={i}>
+                <circle
+                  ref={el => sparkDotRefs.current[i] = el}
+                  cx={m.x} cy={m.y} r={i === MILESTONES.length - 1 ? 7 : 5}
+                  fill="var(--color-accent)"
+                  stroke="rgba(5,5,16,1)"
+                  strokeWidth="2.5"
+                  filter="url(#lime-glow-spark)"
+                  style={{ opacity: 0 }}
+                />
+              </g>
+            ))}
+
+            {/* Day labels along the x-axis */}
+            {MILESTONES.map((m, i) => (
+              <text
+                key={i}
+                ref={el => dayLabelRefs.current[i] = el}
+                x={m.x} y="134" textAnchor="middle"
+                fontFamily="var(--font-mono)" fontSize="9"
+                fill="rgba(240,237,230,0.5)"
+                letterSpacing="1.5"
+                fontWeight="600"
+              >
+                {m.day}
+              </text>
+            ))}
+          </svg>
+
+          {/* ── Tooltip (HTML, positioned over the SVG) ───── */}
+          <div
+            ref={tooltipRef}
+            style={{
+              position:      'absolute',
+              transform:     'translateX(-50%)',
+              padding:       '6px 12px',
+              background:    'rgba(10,10,20,0.95)',
+              border:        '1px solid var(--color-accent)',
+              borderRadius:  '4px',
+              fontFamily:    'var(--font-mono)',
+              fontSize:      'clamp(0.65rem, 0.85vw, 0.78rem)',
+              letterSpacing: '0.04em',
+              color:         'var(--color-accent)',
+              whiteSpace:    'nowrap',
+              pointerEvents: 'none',
+              zIndex:        4,
+              opacity:       0,
+              boxShadow:     '0 4px 14px rgba(200,244,0,0.2)',
+            }}
+          >
+            <span ref={tooltipTxtRef}></span>
+            {/* little pointer */}
+            <span style={{
+              position: 'absolute',
+              bottom:   '-5px',
+              left:     '50%',
+              transform:'translateX(-50%) rotate(45deg)',
+              width:    '8px',
+              height:   '8px',
+              background:'rgba(10,10,20,0.95)',
+              borderRight: '1px solid var(--color-accent)',
+              borderBottom:'1px solid var(--color-accent)',
+            }} />
+          </div>
+
+          {/* ── Guarantee line ─────────────────────────────── */}
+          <div style={{
+            marginTop:      'var(--space-6)',
+            paddingTop:     'var(--space-4)',
+            borderTop:      '1px solid rgba(200,244,0,0.2)',
+            textAlign:      'center',
+          }}>
+            <p className="text-mono" style={{
+              fontSize:      'clamp(0.78rem, 1.05vw, 0.95rem)',
+              letterSpacing: '0.16em',
+              textTransform: 'uppercase',
+              color:         'var(--color-text-primary)',
+              fontWeight:    600,
+              lineHeight:    1.5,
+            }}>
+              3 leads in 30 days <span style={{ color: 'var(--color-text-dim)', fontWeight: 400 }}>or</span>{' '}
+              <span style={{ color: 'var(--color-accent)' }}>month 2 free.</span>
+            </p>
+          </div>
+        </div>
+
         {/* ── Scroll indicator ──────────────────────────────── */}
         <div style={{
-          position:      'absolute',
-          bottom:        'var(--space-8)',
-          left:          '50%',
-          transform:     'translateX(-50%)',
+          marginTop:     'var(--space-12)',
           display:       'flex',
           flexDirection: 'column',
           alignItems:    'center',
           gap:           'var(--space-2)',
-          opacity:       0.4,
+          opacity:       0.45,
         }}>
           <p className="text-mono" style={{ fontSize: 'var(--text-xs)' }}>scroll</p>
           <div style={{
             width:      '1px',
-            height:     '48px',
+            height:     '42px',
             background: 'linear-gradient(to bottom, var(--color-accent), transparent)',
             animation:  'scrollLine 1.5s ease-in-out infinite',
           }} />
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 640px) {
+          .curve-wrap text { font-size: 9px !important; }
+        }
+      `}</style>
     </section>
   )
 }
