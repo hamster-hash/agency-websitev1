@@ -113,8 +113,8 @@ export default function Motion() {
         scrollTrigger: { trigger: '.trusted', start: 'top 95%', once: true },
       })
       gsap.from('[data-trusted-card]', {
-        y: 70, rotationX: -14, autoAlpha: 0, transformPerspective: 900, transformOrigin: '50% 100%',
-        duration: 1, stagger: 0.13, ease: 'power3.out', delay: 0.7,
+        y: 40, rotationX: -8, autoAlpha: 0, transformPerspective: 900, transformOrigin: '50% 100%',
+        duration: 1.3, stagger: 0.15, ease: 'expo.out', delay: 0.7,
         scrollTrigger: { trigger: '.trusted', start: 'top 95%', once: true },
       })
 
@@ -217,14 +217,17 @@ export default function Motion() {
       }
       gsap.utils.toArray('[data-tilt]').forEach((card) => {
         gsap.set(card, { transformPerspective: 900 })
-        const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' })
-        const ry = gsap.quickTo(card, 'rotationY', { duration: 0.6, ease: 'power3.out' })
+        const amt = parseFloat(card.dataset.tilt) || 10 // degrees, set per element
+        const rx = gsap.quickTo(card, 'rotationX', { duration: 0.9, ease: 'power2.out' })
+        const ry = gsap.quickTo(card, 'rotationY', { duration: 0.9, ease: 'power2.out' })
+        const lift = gsap.quickTo(card, 'y', { duration: 0.9, ease: 'power2.out' })
         const move = (e) => {
           const r = card.getBoundingClientRect()
-          ry(((e.clientX - r.left) / r.width - 0.5) * 10)
-          rx(-((e.clientY - r.top) / r.height - 0.5) * 10)
+          ry(((e.clientX - r.left) / r.width - 0.5) * amt)
+          rx(-((e.clientY - r.top) / r.height - 0.5) * amt)
+          if (card.dataset.lift) lift(-4)
         }
-        const leave = () => { rx(0); ry(0) }
+        const leave = () => { rx(0); ry(0); if (card.dataset.lift) lift(0) }
         card.addEventListener('pointermove', move)
         card.addEventListener('pointerleave', leave)
         offs.push(() => { card.removeEventListener('pointermove', move); card.removeEventListener('pointerleave', leave) })
