@@ -1,44 +1,41 @@
-// app/page.jsx
-// ============================================================
-// HOME PAGE - assembles all sections in order
-//
-// SECTION ORDER (change order here to reorder the page):
-//   1. HeroSection        - emotional hook + spotlight
-//   2. DiagnosisSection   - horizontal scroll pain points
-//   3. HowIHelpSection    - pinned phase reveal
-//   4. PhilosophySection  - quote + marquee ticker
-//   5. PackagesSection    - expandable offer cards
-//   6. CTASection         - final call to action
-// ============================================================
+// app/page.js — home page. Reorder sections here.
+import Nav from '@/components/site/Nav'
+import Hero from '@/components/site/Hero'
+import ClientsStrip from '@/components/site/ClientsStrip'
+import Leaks from '@/components/site/Leaks'
+import Story from '@/components/site/Story'
+import Results from '@/components/site/Results'
+import Pricing from '@/components/site/Pricing'
+import Guarantee from '@/components/site/Guarantee'
+import About from '@/components/site/About'
+import FAQ from '@/components/site/FAQ'
+import FinalCTA from '@/components/site/FinalCTA'
+import Footer from '@/components/site/Footer'
+import Motion from '@/components/site/Motion'
+import BrandMark from '@/components/site/BrandMark'
+import Cursor from '@/components/site/Cursor'
 
-import HeroSection         from '@/components/sections/HeroSection'
-import DiagnosisSection    from '@/components/sections/DiagnosisSection'
-import HowIHelpSection     from '@/components/sections/HowIHelpSection'
-import PhilosophySection   from '@/components/sections/PhilosophySection'
-import PackagesSection     from '@/components/sections/PackagesSection'
-import NewServicesSection  from '@/components/sections/NewServicesSection'
-import TestimonialSection  from '@/components/sections/TestimonialSection'
-import FAQSection          from '@/components/sections/FAQSection'
-import GuaranteeSection    from '@/components/sections/GuaranteeSection'
-import CTASection          from '@/components/sections/CTASection'
-import BrandMarkSection    from '@/components/sections/BrandMarkSection'
-
-const HomePage = () => {
+export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <DiagnosisSection />
-      <HowIHelpSection />
-      <PhilosophySection />
-      <PackagesSection />
-      <NewServicesSection />
-      <TestimonialSection />
-      <FAQSection />
-      <GuaranteeSection />
-      <CTASection />
-      <BrandMarkSection />
+      <Nav />
+      <main>
+        <Hero />
+        <ClientsStrip />
+        <Leaks />
+        <Story />
+        <Results />
+        <Pricing />
+        <Guarantee />
+        <About />
+        <FAQ />
+        <FinalCTA />
+        <BrandMark />
+      </main>
+      <Footer />
+      <div className="grain-overlay" aria-hidden="true" />
+      <Cursor />
+      <Motion />
     </>
   )
 }
-
-export default HomePage
