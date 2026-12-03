@@ -618,3 +618,4 @@ html { -webkit-tap-highlight-color: transparent; }
   .nav .nav-cta { min-height: 44px; }
   .t-more { padding: 8px 0; margin-bottom: -8px; }
 }
+.nav-logo { position: relative; z-index: 62; } /* logo stays visible above the open mobile menu */
