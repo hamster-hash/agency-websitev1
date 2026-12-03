@@ -37,6 +37,8 @@ function splitWords(el) {
 export default function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
+    // Don't recalculate every time the mobile address bar shows/hides
+    ScrollTrigger.config({ ignoreMobileResize: true })
     window.__motionReady = true
     const html = document.documentElement
 

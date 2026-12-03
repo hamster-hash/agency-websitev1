@@ -9,6 +9,7 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { LEAKS } from '@/lib/content'
+import SwipeDots from './SwipeDots'
 
 export default function Leaks() {
   const root = useRef(null)
@@ -18,7 +19,7 @@ export default function Leaks() {
     const el = root.current
     const mm = gsap.matchMedia()
 
-    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
       el.classList.add('is-horizontal')
       const track = el.querySelector('.leaks-track')
       const bar = el.querySelector('.leaks-progress i')
@@ -60,7 +61,7 @@ export default function Leaks() {
           <div className="leaks-progress" aria-hidden="true"><i /></div>
         </div>
         <div className="leaks-viewport">
-          <div className="leaks-track">
+          <div className="leaks-track" id="leaks-track">
             {LEAKS.map((l, i) => (
               <article className="leak" key={l.title}>
                 <span className="num">{String(i + 1).padStart(2, '0')}</span>
@@ -74,6 +75,7 @@ export default function Leaks() {
               <p>Scroll on to see what happens when you can’t pick up.</p>
             </article>
           </div>
+          <SwipeDots targetId="leaks-track" count={LEAKS.length} label="Problem" />
         </div>
       </div>
     </section>

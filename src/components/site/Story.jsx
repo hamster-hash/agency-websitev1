@@ -21,7 +21,7 @@ export default function Story() {
     const el = root.current
     const mm = gsap.matchMedia()
 
-    mm.add('(min-width: 961px) and (prefers-reduced-motion: no-preference)', () => {
+    mm.add('(min-width: 961px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
       const msgs = el.querySelectorAll('.msg')
       const steps = el.querySelectorAll('.story-step')
       const bar = el.querySelector('.story-progress i')

@@ -1,5 +1,6 @@
 import { TRUSTED } from '@/lib/content'
 import Counter from './Counter'
+import SwipeDots from './SwipeDots'
 
 // "Trusted by" row: three real clients, one real result each.
 // Each card is a normal block of text; the short link inside it is
@@ -15,7 +16,7 @@ export default function ClientsStrip() {
           Trusted by local businesses
           <span className="line-r" aria-hidden="true" />
         </h2>
-        <div className="trusted-grid">
+        <div className="trusted-grid" id="trusted-track">
           {TRUSTED.map((c) => (
             <article className="t-card" key={c.id} data-trusted-card data-glow data-tilt="4" data-lift="1" data-cursor="View">
               <div className="t-glow" aria-hidden="true" />
@@ -44,6 +45,7 @@ export default function ClientsStrip() {
             </article>
           ))}
         </div>
+        <SwipeDots targetId="trusted-track" count={TRUSTED.length} label="Client" />
       </div>
     </section>
   )

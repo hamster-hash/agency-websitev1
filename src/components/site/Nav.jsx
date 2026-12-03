@@ -1,4 +1,5 @@
 import { NAV, BOOKING_URL } from '@/lib/content'
+import MobileMenu from './MobileMenu'
 
 export default function Nav() {
   return (
@@ -14,9 +15,12 @@ export default function Nav() {
             ))}
           </ul>
         </nav>
-        <a className="btn btn-primary" data-magnetic href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-          Book a call <span className="arrow" aria-hidden="true">→</span>
-        </a>
+        <div className="nav-actions">
+          <a className="btn btn-primary nav-cta" data-magnetic href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+            Book a call <span className="arrow" aria-hidden="true">→</span>
+          </a>
+          <MobileMenu />
+        </div>
       </div>
       <span className="nav-progress" aria-hidden="true" />
     </header>
