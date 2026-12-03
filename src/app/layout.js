@@ -1,6 +1,7 @@
 // app/layout.js — root layout: fonts, metadata, structured data.
 import '@/app/globals.css'
 import { DM_Sans } from 'next/font/google'
+import { Analytics } from '@vercel/analytics/next'
 import { FAQS } from '@/lib/faqs'
 import { SITE_URL, CONTACT, OFFERS } from '@/lib/content'
 
@@ -86,7 +87,10 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   )
 }
