@@ -31,9 +31,9 @@ export const HERO = {
   eyebrow: 'Built for local',
   // Rotating word after "Built for local". First one is what shows without JS.
   rotator: ['businesses', 'plumbers', 'HVAC companies', 'salons', 'clinics', 'movers', 'cleaners', 'auto shops', 'roofers', 'dentists'],
-  title: ['You’re on the job.', 'Your next customer is', 'calling someone else.'],
+  title: ['Work on your business,', 'not in it.'],
   sub:
-    'Whether you fix pipes, cut hair or run a clinic, every missed call and slow reply is a customer who books the next business on Google. I build the website, missed-call text-back and booking system that catches them, and I keep it running for you.',
+    'You started a business, not a call center. Missed calls, slow replies and forgotten follow-ups keep you stuck answering the phone instead of growing. I build the website, missed-call text-back and booking system that handles all of it, and I keep it running for you.',
   primaryCta: 'Book a free 30-minute call',
   secondaryCta: 'See client results',
 }

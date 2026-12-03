@@ -8,7 +8,7 @@ export default function Guarantee() {
           <div className="seal-wrap" aria-hidden="true">
             <svg className="seal-ring" viewBox="0 0 200 200">
               <defs><path id="sealCircle" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
-              <text><textPath href="#sealCircle">LIVE IN 14 DAYS · OR YOUR SETUP FEE BACK · IN WRITING ·</textPath></text>
+              <text><textPath href="#sealCircle" textLength="508" lengthAdjust="spacing">LIVE IN 14 DAYS · OR YOUR SETUP FEE BACK · IN WRITING ·</textPath></text>
             </svg>
             <div className="seal" data-seal>
               <div><b>14</b><small>days or<br />money back</small></div>

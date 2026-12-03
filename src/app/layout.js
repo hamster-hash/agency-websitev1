@@ -1,19 +1,14 @@
 // app/layout.js — root layout: fonts, metadata, structured data.
 import '@/app/globals.css'
-import { Fraunces, DM_Sans } from 'next/font/google'
+import { DM_Sans } from 'next/font/google'
 import { FAQS } from '@/lib/faqs'
 import { SITE_URL, CONTACT, OFFERS } from '@/lib/content'
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-})
-
+// One clean sans-serif for everything (headings and body).
 const dmSans = DM_Sans({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
+  style: ['normal', 'italic'],
   variable: '--font-body',
   display: 'swap',
 })
@@ -86,7 +81,7 @@ const motionFlag = `(function(){try{var d=document.documentElement;if(!matchMedi
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={dmSans.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

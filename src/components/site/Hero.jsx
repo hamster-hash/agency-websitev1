@@ -41,7 +41,7 @@ export default function Hero() {
                   <em className="accent">
                     <Words text={line} />
                     <svg className="scribble" viewBox="0 0 520 24" preserveAspectRatio="none" aria-hidden="true">
-                      <path d="M4 16 C 90 4, 180 22, 270 12 S 440 6, 516 14" pathLength="1" />
+                      <path d="M4 12 L 516 12" pathLength="1" />
                     </svg>
                   </em>
                 ) : (
