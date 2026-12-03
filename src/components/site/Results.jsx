@@ -42,7 +42,7 @@ export default function Results() {
         </div>
 
         <div className="cases">
-          <article className="case" data-reveal>
+          <article className="case" id={`case-${featured.id}`} data-reveal>
             <CaseHead c={featured} />
             <div className="case-body">
               <Built items={featured.built} />
@@ -78,7 +78,7 @@ export default function Results() {
 
           <div className="cases-pair">
             {rest.map((c) => (
-              <article className="case compact" key={c.id} data-reveal>
+              <article className="case compact" id={`case-${c.id}`} key={c.id} data-reveal>
                 <CaseHead c={c} />
                 <div className="case-body"><Built items={c.built} /></div>
               </article>

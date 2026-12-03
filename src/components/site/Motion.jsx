@@ -107,6 +107,17 @@ export default function Motion() {
         scrollTrigger: { trigger: '[data-seal]', start: 'top 85%', once: true },
       })
 
+      // Trusted-by cards: rise and flip up one after another, label lines draw in
+      gsap.from('.trusted-label span', {
+        scaleX: 0, duration: 0.9, ease: 'power3.out', delay: 0.6,
+        scrollTrigger: { trigger: '.trusted', start: 'top 95%', once: true },
+      })
+      gsap.from('[data-trusted-card]', {
+        y: 70, rotationX: -14, autoAlpha: 0, transformPerspective: 900, transformOrigin: '50% 100%',
+        duration: 1, stagger: 0.13, ease: 'power3.out', delay: 0.7,
+        scrollTrigger: { trigger: '.trusted', start: 'top 95%', once: true },
+      })
+
       // Hero drifts up and fades as you scroll past it
       gsap.to('[data-hero-content]', {
         yPercent: -8, autoAlpha: 0.35, ease: 'none',
@@ -180,6 +191,17 @@ export default function Motion() {
         btn.addEventListener('pointerleave', leave)
         offs.push(() => { btn.removeEventListener('pointermove', move); btn.removeEventListener('pointerleave', leave) })
       })
+      // Cards with a glow that follows the mouse (sets --gx / --gy)
+      gsap.utils.toArray('[data-glow]').forEach((card) => {
+        const onGlow = (e) => {
+          const r = card.getBoundingClientRect()
+          card.style.setProperty('--gx', `${e.clientX - r.left}px`)
+          card.style.setProperty('--gy', `${e.clientY - r.top}px`)
+        }
+        card.addEventListener('pointermove', onGlow)
+        offs.push(() => card.removeEventListener('pointermove', onGlow))
+      })
+
       // Soft spotlight that follows the mouse in the hero
       const spot = document.querySelector('[data-spotlight]')
       if (spot) {

@@ -117,6 +117,35 @@ export const CASE_STUDIES = [
   },
 ]
 
+// The "Trusted by" cards under the hero. One real line per client.
+export const TRUSTED = [
+  {
+    id: 'mother',
+    initials: 'MM',
+    name: 'Mother Modern Plumbing',
+    trade: 'Plumbing · Dallas, TX',
+    count: { from: 47, to: 351 },
+    headline: 'Google reviews',
+    sub: 'Up from 47 since April, now rated 4.9★',
+  },
+  {
+    id: 'law-movers',
+    initials: 'LM',
+    name: 'Law Movers',
+    trade: 'Moving company',
+    headline: 'Booking + text-back live',
+    sub: 'New website, online booking, missed-call text-back and local SEO',
+  },
+  {
+    id: 'mizanosphere',
+    initials: 'MZ',
+    name: 'Mizanosphere',
+    trade: 'Health startup',
+    headline: 'Every sign-up followed up',
+    sub: 'New website with a lead form and automated follow-up emails',
+  },
+]
+
 export const RESULTS_DISCLAIMER =
   'Results are from real clients and depend on the market, the team and how fast leads are answered. We don’t promise revenue or rankings.'
 

@@ -106,9 +106,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <a href="#problem" className="scroll-cue" aria-label="Scroll to the next section" data-hero-fade>
-        <span /> Scroll
-      </a>
     </section>
   )
 }
