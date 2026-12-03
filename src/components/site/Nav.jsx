@@ -18,6 +18,7 @@ export default function Nav() {
           Book a call <span className="arrow" aria-hidden="true">→</span>
         </a>
       </div>
+      <span className="nav-progress" aria-hidden="true" />
     </header>
   )
 }

@@ -14,6 +14,26 @@ import { useEffect } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+// Wrap every word of an element's text in <span class="w"><span>…</span></span>,
+// keeping nested tags (like <em>) and the spaces between words.
+function splitWords(el) {
+  Array.from(el.childNodes).forEach((node) => {
+    if (node.nodeType === 3) {
+      const frag = document.createDocumentFragment()
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return }
+        const outer = document.createElement('span'); outer.className = 'w'
+        const inner = document.createElement('span'); inner.textContent = part
+        outer.appendChild(inner); frag.appendChild(outer)
+      })
+      node.replaceWith(frag)
+    } else if (node.nodeType === 1 && !node.classList.contains('w')) {
+      splitWords(node)
+    }
+  })
+}
+
 export default function Motion() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -35,11 +55,13 @@ export default function Motion() {
       // GSAP doesn't read the CSS offset and add its own on top.
       html.classList.remove('js-motion')
       gsap.set('[data-reveal]', { opacity: 0, y: 28 })
-      gsap.set('.hero h1 .line > span', { y: 0, yPercent: 105 })
+      gsap.set('.hero h1 .w > span', { y: 0, yPercent: 110 })
+      gsap.set('.scribble path', { strokeDasharray: 1, strokeDashoffset: 1 })
 
       // Hero intro
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
-      tl.to('.hero h1 .line > span', { yPercent: 0, duration: 1.1, stagger: 0.12 }, 0.1)
+      tl.to('.hero h1 .w > span', { yPercent: 0, duration: 1, stagger: 0.055 }, 0.1)
+        .to('.scribble path', { strokeDashoffset: 0, duration: 0.9, ease: 'power2.inOut' }, 0.95)
         .from('[data-hero-fade]', { autoAlpha: 0, y: 18, duration: 0.8, stagger: 0.1 }, 0.35)
         .from('[data-hero-card]', { autoAlpha: 0, y: 40, rotate: 1.5, duration: 1.1 }, 0.45)
 
@@ -85,6 +107,35 @@ export default function Motion() {
         scrollTrigger: { trigger: '[data-seal]', start: 'top 85%', once: true },
       })
 
+      // Hero drifts up and fades as you scroll past it
+      gsap.to('[data-hero-content]', {
+        yPercent: -8, autoAlpha: 0.35, ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+      })
+
+      // Thin progress bar under the nav
+      gsap.fromTo('.nav-progress', { scaleX: 0 }, {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
+      })
+
+      // Section headings rise word by word
+      const restore = []
+      document.querySelectorAll('.section-head h2, .final h2, .guarantee-card h2').forEach((h) => {
+        restore.push([h, h.innerHTML])
+        splitWords(h)
+        gsap.from(h.querySelectorAll('.w > span'), {
+          yPercent: 110, duration: 0.9, stagger: 0.045, ease: 'power3.out',
+          scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+        })
+      })
+
+      // Guarantee seal ring turns with the scroll
+      gsap.to('.seal-ring', {
+        rotate: 360, ease: 'none',
+        scrollTrigger: { trigger: '#guarantee', start: 'top bottom', end: 'bottom top', scrub: 0.5 },
+      })
+
       // Parallax: the hero waves drift slower than the page
       gsap.to('.hero-bg', {
         yPercent: 18, ease: 'none',
@@ -104,6 +155,7 @@ export default function Motion() {
       window.addEventListener('load', refresh)
       return () => {
         window.removeEventListener('load', refresh)
+        restore.forEach(([h, html]) => { h.innerHTML = html })
         // Put every counter back to its real final value.
         gsap.utils.toArray('[data-count]').forEach((el) => {
           const { prefix = '', suffix = '' } = el.dataset
@@ -128,6 +180,19 @@ export default function Motion() {
         btn.addEventListener('pointerleave', leave)
         offs.push(() => { btn.removeEventListener('pointermove', move); btn.removeEventListener('pointerleave', leave) })
       })
+      // Soft spotlight that follows the mouse in the hero
+      const spot = document.querySelector('[data-spotlight]')
+      if (spot) {
+        const sx = gsap.quickTo(spot, '--mx', { duration: 0.6, ease: 'power3.out' })
+        const sy = gsap.quickTo(spot, '--my', { duration: 0.6, ease: 'power3.out' })
+        const onSpot = (e) => {
+          const r = spot.getBoundingClientRect()
+          sx(((e.clientX - r.left) / r.width) * 100)
+          sy(((e.clientY - r.top) / r.height) * 100)
+        }
+        spot.addEventListener('pointermove', onSpot)
+        offs.push(() => spot.removeEventListener('pointermove', onSpot))
+      }
       gsap.utils.toArray('[data-tilt]').forEach((card) => {
         gsap.set(card, { transformPerspective: 900 })
         const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3.out' })

@@ -28,13 +28,25 @@ export const NAV = [
 ]
 
 export const HERO = {
-  eyebrow: 'For plumbing, HVAC and home-service companies in the US',
-  title: ['Stop losing the', 'customers you', 'already paid for.'],
+  eyebrow: 'Built for local',
+  // Rotating word after "Built for local". First one is what shows without JS.
+  rotator: ['businesses', 'plumbers', 'HVAC companies', 'salons', 'clinics', 'movers', 'cleaners', 'auto shops', 'roofers', 'dentists'],
+  title: ['You’re on the job.', 'Your next customer is', 'calling someone else.'],
   sub:
-    'Every missed call and slow reply is a job that goes to the next company on Google. I build the website, missed-call text-back and booking system that turns those calls into booked jobs, and I keep it running for you.',
+    'Whether you fix pipes, cut hair or run a clinic, every missed call and slow reply is a customer who books the next business on Google. I build the website, missed-call text-back and booking system that catches them, and I keep it running for you.',
   primaryCta: 'Book a free 30-minute call',
   secondaryCta: 'See client results',
 }
+
+// Example notifications that float in the hero. Labelled as examples on
+// the page: they show what the system does, not a specific client.
+export const HERO_FEED = [
+  { icon: '☎', title: 'Missed call → text sent', meta: '3 seconds later' },
+  { icon: '📅', title: 'New booking · Thu 9:00 AM', meta: 'booked by text' },
+  { icon: '★', title: 'New 5-star Google review', meta: 'after the job' },
+  { icon: '✉', title: 'Quote follow-up sent', meta: '2 days after quote' },
+  { icon: '⏰', title: 'Reminder sent for tomorrow', meta: 'no-show avoided' },
+]
 
 // Headline proof. Numbers come from the Google Business Profile
 // screenshots (Dallas location) Raff supplied: before work started
@@ -111,7 +123,7 @@ export const RESULTS_DISCLAIMER =
 export const LEAKS = [
   {
     title: 'Calls ring out while you’re on a job',
-    body: 'The caller doesn’t leave a voicemail. They call the next plumber on the list.',
+    body: 'The caller doesn’t leave a voicemail. They call the next business on the list.',
   },
   {
     title: 'Web forms wait hours for a reply',
@@ -134,7 +146,7 @@ export const STORY = {
     {
       time: '7:42 PM',
       title: 'A call comes in. Nobody can pick up.',
-      body: 'Your tech is under a sink. The office is closed. Normally this job is gone.',
+      body: 'You’re with a customer. The office is closed. Normally this job is gone.',
     },
     {
       time: '7:42 PM',

@@ -28,8 +28,8 @@ export const FAQS = [
     a: 'Texts only go to people who called you or asked to hear from you, and anyone can reply STOP to opt out. US carriers require each business to register before texting. We handle that paperwork with you. Approval times are set by the carriers, not by us.',
   },
   {
-    q: 'Do you only work with plumbers and HVAC?',
-    a: 'Home-service companies are my focus: plumbing, HVAC, moving and similar businesses that live on the phone. I’ve also built lead-capture sites for founders. If leads come to you by call, text or form, the system fits.',
+    q: 'What kinds of businesses do you work with?',
+    a: 'Local businesses that live on the phone and on Google: plumbing, HVAC, moving, cleaning, salons, clinics, auto shops and similar. Clients so far include a plumbing company, a moving company and a health startup. If customers reach you by call, text or form, the system fits.',
   },
   {
     q: 'Where are you based?',

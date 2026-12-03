@@ -56,7 +56,7 @@ export default function Leaks() {
         <div className="section-head leaks-head" data-reveal>
           <p className="eyebrow">The problem</p>
           <h2>Most lost jobs never show up <em className="accent">as lost.</em></h2>
-          <p>You paid for the ad, the truck wrap and the Google listing. The customer called. Then one of these happened.</p>
+          <p>You paid for the ads, the sign out front and the Google listing. The customer called. Then one of these happened.</p>
           <div className="leaks-progress" aria-hidden="true"><i /></div>
         </div>
         <div className="leaks-viewport">

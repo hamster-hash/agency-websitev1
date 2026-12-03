@@ -18,9 +18,9 @@ const dmSans = DM_Sans({
   display: 'swap',
 })
 
-const TITLE = 'Reach by Raff · Missed-call text-back and booking for home-service businesses'
+const TITLE = 'Reach by Raff · Missed-call text-back and booking for local businesses'
 const DESCRIPTION =
-  'Stop losing the customers you already paid for. Websites, missed-call text-back, online booking and review requests for US plumbing, HVAC and home-service companies. Live in 14 days or your setup fee back.'
+  'Stop losing the customers you already paid for. Websites, missed-call text-back, online booking and review requests for US local businesses: plumbers, HVAC, salons, clinics, movers and more. Live in 14 days or your setup fee back.'
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -66,7 +66,7 @@ const jsonLd = [
       name: o.name,
       description: o.promise,
     })),
-    knowsAbout: ['Missed-call text-back', 'Online booking', 'Local SEO', 'Review requests', 'Home-service businesses'],
+    knowsAbout: ['Missed-call text-back', 'Online booking', 'Local SEO', 'Review requests', 'Local service businesses'],
   },
   {
     '@context': 'https://schema.org',

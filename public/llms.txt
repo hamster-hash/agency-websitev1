@@ -1,6 +1,6 @@
 # Reach by Raff
 
-> Reach by Raff builds websites, missed-call text-back, online booking and review-request systems for US plumbing, HVAC and other home-service businesses, so calls and web leads turn into booked jobs. Run by Raff, who builds every system himself. Based in India, works US business hours.
+> Reach by Raff builds websites, missed-call text-back, online booking and review-request systems for US local businesses (plumbing, HVAC, moving, salons, clinics and more), so calls and web leads turn into booked jobs. Run by Raff, who builds every system himself. Based in India, works US business hours.
 
 Website: https://reachbyraff.com
 Email: raff@reachbyraff.com
